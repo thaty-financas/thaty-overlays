@@ -2,6 +2,7 @@ import express from "express";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import fs from "node:fs";
+import { TikTokLiveConnection } from "tiktok-live-connector";
 const app = express();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 3000;
@@ -12,7 +13,8 @@ let state = {
   diamonds: { total: 3700000, goal: 5000000, updatedAt: Date.now() },
   supporters: { top: [], updatedAt: Date.now() },
   likes: { top: [], updatedAt: Date.now() },
-  dailyGoal: { total: 0, target: 100000, updatedAt: Date.now() }
+  dailyGoal: { total: 0, target: 100000, updatedAt: Date.now() },
+  tiktok: { username: "", connected: false, status: "disconnected" }
 };
 const DATA_DIR = "/data";
 const DATA_FILE = path.join(DATA_DIR, "overlay-state.json");
@@ -21,6 +23,7 @@ try {
   state = { ...state, ...saved, dailyGoal: { ...state.dailyGoal, ...(saved.dailyGoal || {}) } };
 } catch {}
 const clients = new Set();
+let liveConnection = null;
 function publish() {
   try { fs.mkdirSync(DATA_DIR, { recursive: true }); fs.writeFileSync(DATA_FILE, JSON.stringify(state)); } catch (error) { console.error("Could not persist overlay state:", error); }
   const payload = `data: ${JSON.stringify(state)}\n\n`;
@@ -78,6 +81,35 @@ app.post("/api/tiktok/event", (req, res) => {
   state[body.type].updatedAt = Date.now();
   publish();
   res.json({ ok: true, state });
+});
+app.get("/api/tiktok/status", (_req, res) => res.json({ username: state.tiktok.username, connected: state.tiktok.connected, status: state.tiktok.status }));
+app.post("/api/tiktok/disconnect", async (_req, res) => {
+  try { if (liveConnection) await liveConnection.disconnect(); } catch {}
+  liveConnection = null;
+  state.tiktok = { username: "", connected: false, status: "disconnected" };
+  publish(); res.json({ ok: true, ...state.tiktok });
+});
+app.post("/api/tiktok/connect", async (req, res) => {
+  const username = String(req.body?.username || "").trim().replace(/^@/, "").replace(/[^a-zA-Z0-9._]/g, "").slice(0, 30);
+  if (!username) return res.status(400).json({ error: "Digite um @ válido do TikTok." });
+  try {
+    if (liveConnection) { try { await liveConnection.disconnect(); } catch {} }
+    state.tiktok = { username, connected: false, status: "connecting" }; publish();
+    const connection = new TikTokLiveConnection(username, { fetchRoomInfoOnConnect: true, enableExtendedGiftInfo: true });
+    liveConnection = connection;
+    connection.on("disconnected", () => { if (liveConnection === connection) { state.tiktok.connected = false; state.tiktok.status = "disconnected"; publish(); } });
+    connection.on("error", ({ exception } = {}) => { console.error("TikTok LIVE connection error:", exception || "unknown"); });
+    await connection.connect();
+    if (liveConnection !== connection) return res.status(409).json({ error: "Conexão substituída por outra solicitação." });
+    state.tiktok = { username, connected: true, status: "connected" }; publish();
+    res.json({ ok: true, ...state.tiktok });
+  } catch (error) {
+    if (liveConnection) { try { await liveConnection.disconnect(); } catch {} }
+    liveConnection = null;
+    state.tiktok = { username, connected: false, status: "disconnected" }; publish();
+    const message = String(error?.message || "Não foi possível conectar à LIVE.");
+    res.status(502).json({ error: message.includes("offline") || message.includes("live") ? "Esse perfil não está ao vivo agora. Tente novamente quando iniciar a LIVE." : "Não foi possível conectar. Confira o @ e tente novamente." });
+  }
 });
 app.get("/health", (_req, res) => res.json({ ok: true }));
 app.get("*", (_req, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
