@@ -33,3 +33,13 @@
 .pill-mark i{font-style:normal;color:#d0a5ff}
 @keyframes pillPulse{50%{opacity:.45;box-shadow:0 0 3px #55e7f2}}
 @media(max-width:420px){.league-pill{min-width:0;min-height:52px;padding:9px 13px;gap:9px}.pill-message{font-size:14px}.pill-mark{margin-left:5px;padding-left:8px;font-size:7px}}
+
+/* Compact ticker: tighter footprint, remove brand label */
+.league-pill{min-width:0;width:max-content;max-width:410px;min-height:44px;padding:7px 12px;gap:8px;border-radius:12px}
+.league-pill:after{top:8px;bottom:8px;width:2px}
+.pill-live-dot{width:6px;height:6px;flex-basis:6px}
+.pill-content{gap:2px}
+.pill-label{font-size:7px;letter-spacing:1.5px}
+.pill-message{font-size:13px;letter-spacing:0;line-height:1.12}
+.pill-mark{display:none}
+@media(max-width:420px){.league-pill{min-height:40px;padding:6px 10px;gap:7px}.pill-message{font-size:12px}}
