@@ -103,6 +103,40 @@ app.post("/api/tiktok/event", (req, res) => {
   publish();
   res.json({ ok: true, state });
 });
+app.post("/api/tiktok/ingest", (req, res) => {
+  const origin = req.get("origin") || "";
+  if (origin !== "https://thaty-overlays-production.up.railway.app") return res.status(403).json({ error: "Origin not allowed" });
+  const event = req.body?.event;
+  const data = req.body?.data || {};
+  if (!["gift", "like", "follow", "share", "chat", "roomUser", "subscribe"].includes(event)) return res.status(400).json({ error: "Unsupported event" });
+  const name = String(data.nickname || data.uniqueId || data.username || "Visitante").trim().slice(0, 32);
+  const now = Date.now();
+  if (event === "gift") {
+    const giftType = Number(data.giftType || 0);
+    if (giftType === 1 && data.repeatEnd === false) return res.json({ ok: true, ignored: "gift streak in progress" });
+    const diamonds = Math.max(0, Number(data.diamondCount) || 0) * Math.max(1, Number(data.repeatCount) || 1);
+    if (diamonds) {
+      state.diamonds.total = Math.max(0, Number(state.diamonds.total) || 0) + diamonds;
+      state.dailyGoal.total = Math.max(0, Number(state.dailyGoal.total) || 0) + diamonds;
+      const supporters = new Map((state.supporters.top || []).map(x => [x.name, Number(x.diamonds) || 0]));
+      supporters.set(name, (supporters.get(name) || 0) + diamonds);
+      state.supporters.top = [...supporters].map(([name, diamonds]) => ({ name, diamonds })).sort((a,b) => b.diamonds-a.diamonds).slice(0,3);
+      state.diamonds.updatedAt = now; state.dailyGoal.updatedAt = now; state.supporters.updatedAt = now;
+    }
+  }
+  if (event === "like") {
+    const count = Math.max(0, Number(data.likeCount) || 1);
+    const likes = new Map((state.likes.top || []).map(x => [x.name, Number(x.likes) || 0]));
+    likes.set(name, (likes.get(name) || 0) + count);
+    state.likes.top = [...likes].map(([name, likes]) => ({ name, likes })).sort((a,b) => b.likes-a.likes).slice(0,3);
+    state.likes.updatedAt = now;
+  }
+  if (event === "follow" || event === "share" || event === "chat" || event === "roomUser" || event === "subscribe") {
+    state.tiktok.lastEvent = { type: event, name, at: now };
+  }
+  state.tiktok.connected = true; state.tiktok.status = "connected";
+  publish(); res.json({ ok: true, event });
+});
 app.get("/api/tiktok/status", (_req, res) => res.json({ username: state.tiktok.username, connected: state.tiktok.connected, status: state.tiktok.status }));
 app.post("/api/tiktok/local-status", (req, res) => {
   if (!process.env.EVENT_TOKEN || req.get("x-event-token") !== process.env.EVENT_TOKEN) return res.status(401).json({ error: "Unauthorized connector" });
