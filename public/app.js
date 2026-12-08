@@ -16,7 +16,7 @@ function applyState(s){
  const pfill=document.querySelector("#preview-fill");if(pfill)pfill.style.width=pct+"%";
  const daily=s.dailyGoal||{};const targetInput=document.querySelector("#daily-target");if(targetInput&&document.activeElement!==targetInput)targetInput.value=Number(daily.target)||100000;
  const l=s.league||{};
- setText("#preview-division",l.division||"D2");
+ setText("#preview-division",l.division||"D2");setText("#home-division",l.division||"D2");setText("#home-fragments",(l.fragmentsRemaining==null?"—":l.fragmentsRemaining)+" fragmentos para subir");
  setText("#preview-diamonds-left",l.diamondsToFragment==null?"—":Number(l.diamondsToFragment).toLocaleString("pt-BR"));
  setText("#preview-fragments",l.fragmentsRemaining==null?"—":l.fragmentsRemaining);
 }
@@ -38,3 +38,10 @@ function renderTikTokConnection(data={}){const connected=Boolean(data.connected)
 async function loadTikTokConnection(){try{const r=await fetch('/api/tiktok/status');if(r.ok)renderTikTokConnection(await r.json());}catch{}}
 connectForm?.addEventListener('submit',async e=>{e.preventDefault();if(connectButton?.textContent==='Desconectar'){try{await fetch('/api/tiktok/disconnect',{method:'POST'});}catch{}await loadTikTokConnection();return;}const username=(connectInput?.value||'').trim().replace(/^@/, '').replace(/[^a-zA-Z0-9._]/g,'');if(!username){if(connectionLabel)connectionLabel.textContent='Digite seu @';return;}renderTikTokConnection({status:'connecting'});try{const r=await fetch('/api/tiktok/connect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username})});const data=await r.json();if(!r.ok)throw new Error(data.error||'Não foi possível conectar');renderTikTokConnection(data);}catch(err){renderTikTokConnection({connected:false});if(connectionLabel)connectionLabel.textContent=err.message||'Falha ao conectar';}});
 loadTikTokConnection();
+/* Backstage navigation: compact home with organized menu folders */
+const menuToggle=document.querySelector("#menu-toggle"),menuClose=document.querySelector("#menu-close"),menu=document.querySelector("#side-menu"),backdrop=document.querySelector("#menu-backdrop");
+function setMenu(open){menu?.classList.toggle("open",open);backdrop?.classList.toggle("visible",open);menu?.setAttribute("aria-hidden",String(!open));menuToggle?.setAttribute("aria-expanded",String(open));}
+function showView(view){document.querySelectorAll("[data-view-panel]").forEach(panel=>{const active=panel.dataset.viewPanel===view;panel.hidden=!active;panel.classList.toggle("active",active);});document.querySelectorAll(".menu-link").forEach(link=>link.classList.toggle("active",link.dataset.view===view));setMenu(false);window.scrollTo({top:0,behavior:"smooth"});}
+menuToggle?.addEventListener("click",()=>setMenu(!menu.classList.contains("open")));
+menuClose?.addEventListener("click",()=>setMenu(false));backdrop?.addEventListener("click",()=>setMenu(false));
+document.querySelectorAll("[data-view]").forEach(button=>button.addEventListener("click",()=>showView(button.dataset.view)));
