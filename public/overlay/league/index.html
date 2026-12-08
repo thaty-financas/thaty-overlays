@@ -1,36 +1,14 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="/overlay.css">
-<title>Thaty Overlays — Liga</title>
-</head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/overlay.css"><title>Thaty Overlays — Liga</title></head>
 <body>
-<main class="league-glass" data-overlay="league">
-  <section class="league-division">
-    <span class="league-eyebrow">MINHA LIGA</span>
-    <strong id="division">D2</strong>
-    <span class="league-status" id="league-status">RUMO À PRÓXIMA LIGA</span>
-  </section>
-  <div class="league-divider"></div>
-  <section class="league-progress">
-    <span class="league-eyebrow">PRÓXIMO FRAGMENTO</span>
-    <strong class="league-diamonds"><span id="diamonds-left">—</span><small>diamantes</small></strong>
-    <span class="league-hint" id="fragment-hint">Aguardando atualização</span>
-  </section>
-  <div class="league-divider"></div>
-  <section class="league-fragments">
-    <span class="league-eyebrow">PARA SUBIR DE LIGA</span>
-    <strong><span id="fragments-left">2</span><small>fragmentos</small></strong>
-  </section>
-  <section class="league-countdown">
-    <span class="league-eyebrow">ATUALIZAÇÃO DO RANKING</span>
-    <strong id="countdown">--:--:--</strong>
-    <span class="league-hint" id="countdown-label">horário não configurado</span>
-  </section>
-  <i class="league-glow"></i>
+<main class="league-pill" data-overlay="league" aria-label="Informações da minha liga">
+  <span class="pill-live-dot"></span>
+  <div class="pill-content" id="pill-content">
+    <span class="pill-label" id="pill-label">MINHA LIGA</span>
+    <strong class="pill-message" id="pill-message">Estou na Liga D2</strong>
+  </div>
+  <span class="pill-mark">THATY <i>LIVE</i></span>
 </main>
 <script src="/overlay.js"></script>
-</body>
-</html>
+</body></html>
