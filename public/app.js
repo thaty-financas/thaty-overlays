@@ -59,3 +59,6 @@ document.querySelectorAll("[data-view]").forEach(button=>button.addEventListener
 
 setInterval(refresh,60000);
 
+
+
+document.querySelectorAll("[data-test]").forEach(btn=>btn.addEventListener("click",async()=>{const url=base+btn.dataset.test;try{await navigator.clipboard.writeText(url);btn.textContent="Teste copiado!";}catch{window.prompt("Copie o link de teste e cole como fonte de Navegador no LIVE Studio:",url);}setTimeout(()=>btn.textContent="Copiar teste",1800);}));
