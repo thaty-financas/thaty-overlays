@@ -161,3 +161,12 @@ html.dashboard-preview [data-overlay="league"]{zoom:.58}
 html.dashboard-preview [data-overlay="diamonds"]{zoom:.68}
 html.dashboard-preview [data-overlay="supporters"],html.dashboard-preview [data-overlay="likes"]{zoom:.62}
 html.dashboard-preview [data-overlay="daily"]{zoom:.47}
+
+
+/* Preview cards: scale the widget itself and center its visible bounds */
+html.dashboard-preview,html.dashboard-preview body{position:relative!important;display:block!important;width:100%!important;height:100%!important;min-width:0!important;min-height:100%!important;margin:0!important;padding:0!important;overflow:hidden!important;background:transparent!important}
+html.dashboard-preview [data-overlay]{position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;flex:none!important;max-width:none!important;margin:0!important;transform-origin:center center!important}
+html.dashboard-preview [data-overlay="league"]{transform:translate(-50%,-50%) scale(.58)!important}
+html.dashboard-preview [data-overlay="diamonds"]{transform:translate(-50%,-50%) scale(.68)!important}
+html.dashboard-preview [data-overlay="supporters"],html.dashboard-preview [data-overlay="likes"]{transform:translate(-50%,-50%) scale(.62)!important}
+html.dashboard-preview [data-overlay="daily"]{transform:translate(-50%,-50%) scale(.47)!important}
