@@ -78,3 +78,6 @@
 
 /* Center percentage inside the arc */
 .daily-arc-frame{align-items:stretch}.daily-arc-heading{text-align:center}.daily-arc-wrap{position:relative;display:block;width:100%;height:172px;margin:5px 0 0}.daily-arc-wrap svg{position:absolute;inset:0;width:100%;height:100%}.daily-arc-percent{position:absolute;left:50%;top:70%;transform:translate(-50%,-50%);font-size:31px;line-height:1;font-weight:800;color:#fff;letter-spacing:-.8px;text-shadow:0 0 18px rgba(141,234,244,.3);font-variant-numeric:tabular-nums;white-space:nowrap}.daily-arc-target{justify-content:center;margin-top:5px}
+
+/* Stronger typography for live readability */
+.daily-arc-heading{font-weight:900;letter-spacing:2.2px;text-shadow:0 1px 5px rgba(0,0,0,.45)}.daily-arc-percent{font-weight:900;text-shadow:0 2px 8px rgba(0,0,0,.65),0 0 18px rgba(141,234,244,.35)}.daily-arc-target span,.daily-arc-target small{font-weight:800}.daily-arc-target b{font-weight:900;text-shadow:0 1px 6px rgba(0,0,0,.5)}
