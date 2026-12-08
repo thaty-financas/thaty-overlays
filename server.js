@@ -10,7 +10,8 @@ let state = {
   league: { division: "D2", diamondsToFragment: null, fragmentsRemaining: 2, rankRefreshAt: null, statusLabel: "RUMO À PRÓXIMA LIGA", updatedAt: Date.now() },
   diamonds: { total: 3700000, goal: 5000000, updatedAt: Date.now() },
   supporters: { top: [], updatedAt: Date.now() },
-  likes: { top: [], updatedAt: Date.now() }
+  likes: { top: [], updatedAt: Date.now() },
+  dailyGoal: { total: 0, target: 100000, updatedAt: Date.now() }
 };
 const clients = new Set();
 function publish() {
@@ -18,6 +19,14 @@ function publish() {
   for (const res of clients) res.write(payload);
 }
 app.get("/api/state", (_req, res) => res.json(state));
+app.post("/api/daily-goal", (req, res) => {
+  const target = Number(req.body?.target);
+  if (!Number.isFinite(target) || target < 1 || target > 100000000) return res.status(400).json({ error: "Meta inválida" });
+  state.dailyGoal.target = Math.round(target);
+  state.dailyGoal.updatedAt = Date.now();
+  publish();
+  res.json({ ok: true, dailyGoal: state.dailyGoal });
+});
 app.get("/api/events", (req, res) => {
   res.set({ "Content-Type": "text/event-stream", "Cache-Control": "no-cache", Connection: "keep-alive", "Access-Control-Allow-Origin": "*" });
   res.write(`data: ${JSON.stringify(state)}\n\n`);
@@ -28,7 +37,12 @@ app.post("/api/tiktok/event", (req, res) => {
   const token = process.env.EVENT_TOKEN;
   if (!token || req.get("x-event-token") !== token) return res.status(401).json({ error: "Unauthorized connector" });
   const body = req.body || {};
-  if (body.type === "diamonds" && Number.isFinite(Number(body.total))) state.diamonds.total = Math.max(0, Number(body.total));
+  if (body.type === "diamonds") {
+    if (Number.isFinite(Number(body.total))) state.diamonds.total = Math.max(0, Number(body.total));
+    if (Number.isFinite(Number(body.dailyTotal))) state.dailyGoal.total = Math.max(0, Number(body.dailyTotal));
+    else if (Number.isFinite(Number(body.dailyAmount))) state.dailyGoal.total = Math.max(0, state.dailyGoal.total + Number(body.dailyAmount));
+    state.dailyGoal.updatedAt = Date.now();
+  }
   if (body.type === "league") {
     const allowed = ["division", "diamondsToFragment", "fragmentsRemaining", "rankRefreshAt", "statusLabel"];
     for (const key of allowed) if (body[key] !== undefined) {
