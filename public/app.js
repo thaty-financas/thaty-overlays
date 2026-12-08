@@ -14,6 +14,7 @@ function applyState(s){
  setText("#preview-dp",total.toLocaleString("pt-BR"));
  setText("#preview-remaining",remaining?"FALTAM "+remaining.toLocaleString("pt-BR")+" PARA 5 MILHÕES":"META DA PLAQUINHA ALCANÇADA!");
  const pfill=document.querySelector("#preview-fill");if(pfill)pfill.style.width=pct+"%";
+ const daily=s.dailyGoal||{};const targetInput=document.querySelector("#daily-target");if(targetInput&&document.activeElement!==targetInput)targetInput.value=Number(daily.target)||100000;
  const l=s.league||{};
  setText("#preview-division",l.division||"D2");
  setText("#preview-diamonds-left",l.diamondsToFragment==null?"—":Number(l.diamondsToFragment).toLocaleString("pt-BR"));
