@@ -9,7 +9,8 @@ app.use(express.static(path.join(__dirname, "public")));
 let state = {
   league: { division: "D2", diamondsToFragment: null, fragmentsRemaining: 2, rankRefreshAt: null, statusLabel: "RUMO À PRÓXIMA LIGA", updatedAt: Date.now() },
   diamonds: { total: 3700000, goal: 5000000, updatedAt: Date.now() },
-  supporters: { top: [], updatedAt: Date.now() }
+  supporters: { top: [], updatedAt: Date.now() },
+  likes: { top: [], updatedAt: Date.now() }
 };
 const clients = new Set();
 function publish() {
@@ -43,7 +44,15 @@ app.post("/api/tiktok/event", (req, res) => {
       name: String(item?.name || "Apoiador").trim().slice(0, 32)
     }));
   }
-  if (!["diamonds", "league", "supporters"].includes(body.type)) return res.status(400).json({ error: "Unknown event type" });
+  if (body.type === "likes") {
+    if (!Array.isArray(body.top)) return res.status(400).json({ error: "top must be an array" });
+    state.likes.top = body.top.slice(0, 3).map((item, index) => ({
+      rank: index + 1,
+      name: String(item?.name || "Pessoa").trim().slice(0, 32),
+      likes: Math.max(0, Number(item?.likes) || 0)
+    }));
+  }
+  if (!["diamonds", "league", "supporters", "likes"].includes(body.type)) return res.status(400).json({ error: "Unknown event type" });
   state[body.type].updatedAt = Date.now();
   publish();
   res.json({ ok: true, state });
