@@ -197,18 +197,18 @@ html:not(.dashboard-preview) .diamond-frame{
   display:inline-flex!important;
   flex-direction:column!important;
   align-items:stretch!important;
-  width:360px!important;
+  width:290px!important;
   min-width:0!important;
   max-width:calc(100vw - 12px)!important;
   min-height:0!important;
-  padding:12px 17px 11px!important;
+  padding:10px 13px 9px!important;
   border-radius:15px!important;
   overflow:visible!important;
 }
 html:not(.dashboard-preview) .diamond-frame strong{
   display:block!important;
   margin:0!important;
-  font-size:42px!important;
+  font-size:36px!important;
   line-height:1.12!important;
   letter-spacing:-1px!important;
   white-space:nowrap!important;
@@ -223,7 +223,7 @@ html:not(.dashboard-preview) .diamond-frame small{
 }
 html:not(.dashboard-preview) .diamond-frame .overlay-progress{
   height:8px!important;
-  margin-top:9px!important;
+  margin-top:7px!important;
 }
 html:not(.dashboard-preview) .diamond-frame .overlay-meta{
   margin-top:7px!important;
