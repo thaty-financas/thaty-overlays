@@ -1,4 +1,4 @@
-const params=new URLSearchParams(location.search);const previewMode=params.get("preview")==="1";if(previewMode)document.documentElement.classList.add("dashboard-preview");
+const params=new URLSearchParams(location.search);const testMode=params.get("test")==="1";const previewMode=params.get("preview")==="1";if(previewMode)document.documentElement.classList.add("dashboard-preview");
 const root=document.querySelector("[data-overlay]");const kind=root?.dataset.overlay;
 function fmt(n){return Number(n||0).toLocaleString("pt-BR")}
 function render(s){
@@ -7,7 +7,6 @@ function render(s){
  if(kind==="daily"){const d=s.dailyGoal||{},total=Math.max(0,Number(d.total)||0),target=Math.max(1,Number(d.target)||100000),pct=Math.min(100,Math.round(total/target*100));const totalEl=document.querySelector("#daily-total"),targetEl=document.querySelector("#daily-target-label"),percentEl=document.querySelector("#daily-percent"),fill=document.querySelector("#daily-fill");if(totalEl)totalEl.textContent=fmt(total);if(targetEl)targetEl.textContent=fmt(target);if(percentEl)percentEl.textContent=pct+"%";if(fill)fill.style.width=pct+"%";}
 }
 let currentState=null;
-const params=new URLSearchParams(location.search);const testMode=params.get('test')==='1';const previewMode=params.get('preview')==='1';if(previewMode)document.documentElement.classList.add('dashboard-preview');
 const demoState={league:{division:'D2',diamondsToFragment:12500,fragmentsRemaining:2,rankRefreshAt:new Date(Date.now()+3600000).toISOString(),statusLabel:'RUMO À PRÓXIMA LIGA'},diamonds:{total:3700000,goal:5000000},dailyGoal:{total:3250,target:5000},supporters:{top:[{rank:1,name:'Maria Silva'},{rank:2,name:'João Pedro'},{rank:3,name:'Ana Clara'}]},likes:{top:[{rank:1,name:'Maria Silva',likes:12500},{rank:2,name:'João Pedro',likes:8700},{rank:3,name:'Ana Clara',likes:6200}]}};
 function getMessages(){
  const l=currentState?.league||{},division=l.division||"D2",diamonds=l.diamondsToFragment==null?null:Number(l.diamondsToFragment),target=l.rankRefreshAt?new Date(l.rankRefreshAt).getTime():NaN,remaining=Number.isFinite(target)?Math.max(0,target-Date.now()):null;
