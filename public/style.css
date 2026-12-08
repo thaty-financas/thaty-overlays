@@ -212,3 +212,9 @@ body.preview-open{overflow:hidden}
 .daily-card-controls>small{font-size:10px;color:#9ba7c7}
 .help{margin-top:24px}
 @media(max-width:700px){.live-overlay-frame{height:170px}.actions{justify-content:stretch}.actions .copy-overlay{width:100%;flex:1}.daily-input-row .btn{min-width:88px}}
+
+
+.overlay-actions{display:flex;gap:9px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+.overlay-actions .btn{min-width:120px}
+.overlay-actions .test-overlay{border:1px solid #8c78d8;background:#241d43;color:#d8c8ff}
+@media(max-width:700px){.overlay-actions{width:100%}.overlay-actions .btn{flex:1;min-width:0}}
