@@ -172,3 +172,17 @@ body{width:100%;max-width:100%;min-width:0;overflow-x:clip}
 .monthly-diamonds small,.monthly-live-foot{font-size:11px;color:#aab4d1}
 .monthly-live-foot{margin:13px 0 0;line-height:1.5}
 @media(max-width:520px){.monthly-live-panel{padding:17px}.monthly-live-grid{grid-template-columns:1fr}.monthly-live-card{padding:15px}}
+
+
+/* Overlay preview opens in a tab-like in-app window */
+.daily-goal-preview .daily-preview-link{padding:0;border:0;background:transparent;color:#d3bdff;font:800 11px 'DM Sans';text-align:left;cursor:pointer;white-space:nowrap}
+.overlay-viewer{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:22px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.overlay-viewer.visible{opacity:1;visibility:visible}
+.overlay-viewer-backdrop{position:absolute;inset:0;background:#020611d9;backdrop-filter:blur(8px)}
+.overlay-viewer-window{position:relative;z-index:1;width:min(1100px,96vw);height:min(760px,90vh);display:flex;flex-direction:column;overflow:hidden;border:1px solid #59658f;border-radius:18px;background:#0b1020;box-shadow:0 28px 100px #000b}
+.overlay-viewer-header{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 18px;border-bottom:1px solid #30395f;background:#151d38}
+.overlay-viewer-header>div:first-child{display:flex;flex-direction:column;gap:4px}.overlay-viewer-header strong{font-size:14px}.overlay-viewer-header small{font-size:10px;color:#9ca8c8}
+.overlay-viewer-actions{display:flex;align-items:center;gap:16px}.overlay-viewer-actions a{font-size:11px;font-weight:700;color:#9eefff;text-decoration:none;white-space:nowrap}.overlay-viewer-actions button{width:36px;height:36px;border:1px solid #46547e;border-radius:10px;background:#222c4b;color:#fff;font-size:24px;cursor:pointer;line-height:1}
+#overlay-viewer-frame{display:block;width:100%;height:100%;flex:1;border:0;background:#080d1c}
+body.preview-open{overflow:hidden}
+@media(max-width:600px){.overlay-viewer{padding:8px}.overlay-viewer-window{width:100%;height:94vh;border-radius:14px}.overlay-viewer-header{padding:10px 12px}.overlay-viewer-actions{gap:10px}.overlay-viewer-actions a{font-size:10px}}
