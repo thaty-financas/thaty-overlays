@@ -14,13 +14,13 @@ let state = {
 };
 const clients = new Set();
 function publish() {
-  const payload = `data: ${JSON.stringify(state)}\\n\\n`;
+  const payload = `data: ${JSON.stringify(state)}\n\n`;
   for (const res of clients) res.write(payload);
 }
 app.get("/api/state", (_req, res) => res.json(state));
 app.get("/api/events", (req, res) => {
   res.set({ "Content-Type": "text/event-stream", "Cache-Control": "no-cache", Connection: "keep-alive", "Access-Control-Allow-Origin": "*" });
-  res.write(`data: ${JSON.stringify(state)}\\n\\n`);
+  res.write(`data: ${JSON.stringify(state)}\n\n`);
   clients.add(res);
   req.on("close", () => clients.delete(res));
 });
