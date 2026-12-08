@@ -153,3 +153,22 @@ body{width:100%;max-width:100%;min-width:0;overflow-x:clip}
 .menu-foot{margin-top:auto;padding:15px 8px;color:#7281a7;font-size:9px;letter-spacing:2px}
 @media(max-width:700px){.dashboard{padding:28px 13px 24px}.home-metrics{grid-template-columns:1fr;gap:10px}.home-metric{padding:14px 16px}.home-metric strong{font-size:30px}.home-shortcuts{grid-template-columns:1fr;gap:10px}.home-shortcuts button{padding:16px}.home-summary{padding:19px 14px}.summary-head{flex-wrap:wrap}.summary-head .status{margin-left:auto}}
 @media(min-width:701px){.home-metric{padding:21px}.home-metrics{gap:16px}}
+
+
+/* Monthly LIVE performance */
+.monthly-live-panel{padding:24px;margin-bottom:24px;border:1px solid #43527e;border-radius:22px;background:linear-gradient(125deg,#141e3c,#20183b 75%,#12253b);box-shadow:0 14px 38px #0005}
+.monthly-live-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.monthly-live-head>span:last-child{font-size:10px;letter-spacing:1.5px;color:#c6b5ff;font-weight:800}
+.monthly-live-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.monthly-live-card{padding:18px;border:1px solid #ffffff20;border-radius:16px;background:#080f24aa;display:flex;flex-direction:column;gap:8px}
+.monthly-live-card>span,.monthly-diamonds>span{font-size:10px;letter-spacing:1.6px;color:#aeb8d6;font-weight:800}
+.monthly-live-card>strong{font-size:clamp(27px,4vw,38px);font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
+.monthly-live-card>strong small{font-size:15px;color:#aab4d1}
+.monthly-track{height:10px;border-radius:20px;background:#050a18;border:1px solid #48577e;overflow:hidden}
+.monthly-track i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#25d9e8,#8c83ff,#c18bff);box-shadow:0 0 14px #8c83ff88;transition:width .4s}
+.monthly-live-card>small{font-size:10px;color:#aab4d1}
+.monthly-diamonds{display:flex;flex-direction:column;gap:5px;margin-top:14px;padding:17px;border-radius:15px;background:#0a1228;border:1px solid #25d9e833}
+.monthly-diamonds strong{font-size:clamp(25px,4vw,36px);color:#65eaff;font-weight:900}
+.monthly-diamonds small,.monthly-live-foot{font-size:11px;color:#aab4d1}
+.monthly-live-foot{margin:13px 0 0;line-height:1.5}
+@media(max-width:520px){.monthly-live-panel{padding:17px}.monthly-live-grid{grid-template-columns:1fr}.monthly-live-card{padding:15px}}
