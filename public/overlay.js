@@ -3,7 +3,7 @@ function fmt(n){return Number(n||0).toLocaleString("pt-BR")}
 function render(s){
  if(kind==="league"){window.leagueOverlayState=s.league||{}}
  if(kind==="diamonds"){const data=s.diamonds||{},total=Number(data.total)||0,goal=Number(data.goal)||5000000,pct=Math.min(100,Math.round(total/goal*100)),remaining=Math.max(0,goal-total);document.querySelector("#total").textContent=fmt(total);document.querySelector("#fill").style.width=pct+"%";document.querySelector("#percent").textContent=pct+"%";document.querySelector("#remaining").textContent=remaining?"FALTAM "+fmt(remaining):"META ALCANÇADA!";}
- if(kind==="daily"){const d=s.dailyGoal||{},total=Number(d.total)||0,target=Number(d.target)||100000,pct=Math.min(100,Math.round(total/target*100)),remaining=Math.max(0,target-total);document.querySelector("#daily-target-label").textContent=fmt(target);document.querySelector("#daily-percent").textContent=pct+"%";document.querySelector("#daily-remaining").textContent=remaining? "FALTAM "+fmt(remaining):"META BATIDA!";const arc=document.querySelector("#daily-arc-progress");if(arc)arc.style.strokeDashoffset=String(251.2-(251.2*pct/100));}
+ if(kind==="daily"){const d=s.dailyGoal||{},total=Math.max(0,Number(d.total)||0),target=Math.max(1,Number(d.target)||100000),pct=Math.min(100,Math.round(total/target*100));const totalEl=document.querySelector("#daily-total"),targetEl=document.querySelector("#daily-target-label"),percentEl=document.querySelector("#daily-percent"),fill=document.querySelector("#daily-fill");if(totalEl)totalEl.textContent=fmt(total);if(targetEl)targetEl.textContent=fmt(target);if(percentEl)percentEl.textContent=pct+"%";if(fill)fill.style.width=pct+"%";}
 }
 let currentState=null;
 function getMessages(){
