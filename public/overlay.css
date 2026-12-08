@@ -43,3 +43,10 @@
 .pill-message{font-size:13px;letter-spacing:0;line-height:1.12}
 .pill-mark{display:none}
 @media(max-width:420px){.league-pill{min-height:40px;padding:6px 10px;gap:7px}.pill-message{font-size:12px}}
+
+/* Extra-compact pill proportions */
+.league-pill{max-width:300px;min-height:38px;padding:6px 10px;gap:7px;border-radius:10px}
+.pill-live-dot{width:5px;height:5px;flex-basis:5px}
+.pill-label{font-size:6px;letter-spacing:1.2px}
+.pill-message{font-size:11px;line-height:1.1;letter-spacing:0}
+@media(max-width:420px){.league-pill{min-height:36px;padding:5px 9px;gap:6px}.pill-message{font-size:10px}}
