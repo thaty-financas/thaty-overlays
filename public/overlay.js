@@ -2,7 +2,7 @@ const root=document.querySelector("[data-overlay]");const kind=root?.dataset.ove
 function fmt(n){return Number(n||0).toLocaleString("pt-BR")}
 function render(s){
  if(kind==="league"){window.leagueOverlayState=s.league||{}}
- if(kind==="diamonds"){const total=Number(s.diamonds.total)||0,goal=Number(s.diamonds.goal)||5000000,pct=Math.min(100,Math.round(total/goal*100)),remaining=Math.max(0,goal-total);document.querySelector("#total").textContent=fmt(total);document.querySelector("#fill").style.width=pct+"%";document.querySelector("#percent").textContent=pct+"%";document.querySelector("#remaining").textContent=remaining?"FALTAM "+fmt(remaining):"META ALCANÇADA!";}
+ if(kind==="diamonds"){const data=s.diamonds||{},total=Number(data.total)||0,goal=Number(data.goal)||5000000,pct=Math.min(100,Math.round(total/goal*100)),remaining=Math.max(0,goal-total);document.querySelector("#total").textContent=fmt(total);document.querySelector("#fill").style.width=pct+"%";document.querySelector("#percent").textContent=pct+"%";document.querySelector("#remaining").textContent=remaining?"FALTAM "+fmt(remaining):"META ALCANÇADA!";}
 }
 let currentState=null;
 function getMessages(){
