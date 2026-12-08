@@ -18,10 +18,10 @@ function getMessages(){
  const time=remaining===null?null:[Math.floor(remaining/3600000),Math.floor(remaining%3600000/60000),Math.floor(remaining%60000/1000)].map(v=>String(v).padStart(2,"0")).join(":");
  const items=[
   {label:"MINHA LIGA",message:"Estou na Liga "+division},
-  {label:"PRÓXIMO FRAGMENTO",message:diamonds===null?"Aguardando dados da Liga":"Faltam "+fmt(diamonds)+" diamantes para +1 fragmento"},
-  {label:"ATUALIZAÇÃO DO RANKING",message:time===null?"Horário de atualização não informado":"Tempo restante: "+time}
+  {label:"PRÓXIMO FRAGMENTO",message:diamonds===null?"Aguardando dados da Liga":fmt(diamonds)+" 💎 até +1 fragmento"},
+  {label:"ATUALIZAÇÃO DO RANKING",message:time===null?"Horário de atualização não informado":"Ranking em "+time}
  ];
- if(fragments!==undefined&&fragments!==null)items[0].message="Estou na Liga "+division+" · "+fragments+" fragmentos para subir";
+ if(fragments!==undefined&&fragments!==null)items[0].message="Liga "+division+" · "+fragments+" fragmentos";
  return items;
 }
 let messageIndex=0,rotation=null;
