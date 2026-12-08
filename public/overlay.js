@@ -17,7 +17,7 @@ let messageIndex=0,activeLeagueIndex=-1,supporterIndex=0;
 function rotate(content,label,message,item){
  if(!content||!label||!message)return;
  content.classList.add("is-changing");
- setTimeout(()=>{label.textContent=item.label;message.textContent=item.message;content.classList.remove("is-changing")},260);
+ setTimeout(()=>{label.textContent=item.label;message.textContent=item.message;content.classList.remove("is-changing")},550);
 }
 function showLeagueMessage(){const content=document.getElementById("pill-content"),label=document.getElementById("pill-label"),message=document.getElementById("pill-message");if(!content||!label||!message)return;const items=getMessages();activeLeagueIndex=messageIndex%items.length;const item=items[activeLeagueIndex];rotate(content,label,message,item);messageIndex=(messageIndex+1)%items.length;}
 function updateVisibleCountdown(){if(kind!=="league"||activeLeagueIndex!==2)return;const message=document.getElementById("pill-message");if(!message)return;const l=currentState?.league||{},target=l.rankRefreshAt?new Date(l.rankRefreshAt).getTime():NaN;if(Number.isFinite(target)){const ms=Math.max(0,target-Date.now()),time=[Math.floor(ms/3600000),Math.floor(ms%3600000/60000),Math.floor(ms%60000/1000)].map(v=>String(v).padStart(2,"0")).join(":");message.textContent="Nova atualização em "+time;}}
@@ -28,10 +28,10 @@ function getLikeMessages(){const top=currentState?.likes?.top||[];const items=[1
 let likeIndex=0;
 function showLikeMessage(){const content=document.getElementById("likes-content"),label=document.getElementById("likes-label"),message=document.getElementById("likes-message");if(!content||!label||!message)return;const items=getLikeMessages(),item=items[likeIndex%items.length];rotate(content,label,message,item);likeIndex=(likeIndex+1)%items.length;}
 
-function acceptState(s){currentState=s;render(s);if(kind==="league")showLeagueMessage();if(kind==="supporters")showSupporterMessage();if(kind==="likes")showLikeMessage();}
-if(testMode){if(kind==="league"||kind==="supporters"||kind==="likes")acceptState(demoState);else render(demoState);if(kind==="league"){setInterval(showLeagueMessage,4000);setInterval(updateVisibleCountdown,1000);}if(kind==="supporters")setInterval(showSupporterMessage,4000);if(kind==="likes")setInterval(showLikeMessage,4000);}
-else if(kind==="league"){fetch("/api/state").then(r=>r.json()).then(acceptState).catch(()=>showLeagueMessage());const events=new EventSource("/api/events");events.onmessage=e=>acceptState(JSON.parse(e.data));setInterval(showLeagueMessage,4000);setInterval(updateVisibleCountdown,1000);}
-else if(kind==="supporters"){fetch("/api/state").then(r=>r.json()).then(acceptState).catch(()=>showSupporterMessage());const events=new EventSource("/api/events");events.onmessage=e=>acceptState(JSON.parse(e.data));setInterval(showSupporterMessage,4000);}
+function acceptState(s){currentState=s;render(s);if(kind==="league"&&activeLeagueIndex<0)showLeagueMessage();if(kind==="supporters"&&supporterIndex===0)showSupporterMessage();if(kind==="likes"&&likeIndex===0)showLikeMessage();}
+if(testMode){if(kind==="league"||kind==="supporters"||kind==="likes")acceptState(demoState);else render(demoState);if(kind==="league"){setInterval(showLeagueMessage,7500);setInterval(updateVisibleCountdown,1000);}if(kind==="supporters")setInterval(showSupporterMessage,7500);if(kind==="likes")setInterval(showLikeMessage,7500);}
+else if(kind==="league"){fetch("/api/state").then(r=>r.json()).then(acceptState).catch(()=>showLeagueMessage());const events=new EventSource("/api/events");events.onmessage=e=>acceptState(JSON.parse(e.data));setInterval(showLeagueMessage,7500);setInterval(updateVisibleCountdown,1000);}
+else if(kind==="supporters"){fetch("/api/state").then(r=>r.json()).then(acceptState).catch(()=>showSupporterMessage());const events=new EventSource("/api/events");events.onmessage=e=>acceptState(JSON.parse(e.data));setInterval(showSupporterMessage,7500);}
 else if(kind==="daily"){fetch("/api/state").then(r=>r.json()).then(render);const events=new EventSource("/api/events");events.onmessage=e=>render(JSON.parse(e.data));}
-else if(kind==="likes"){fetch("/api/state").then(r=>r.json()).then(acceptState).catch(()=>showLikeMessage());const events=new EventSource("/api/events");events.onmessage=e=>acceptState(JSON.parse(e.data));setInterval(showLikeMessage,4000);}
+else if(kind==="likes"){fetch("/api/state").then(r=>r.json()).then(acceptState).catch(()=>showLikeMessage());const events=new EventSource("/api/events");events.onmessage=e=>acceptState(JSON.parse(e.data));setInterval(showLikeMessage,7500);}
 else{fetch("/api/state").then(r=>r.json()).then(render);const events=new EventSource("/api/events");events.onmessage=e=>render(JSON.parse(e.data));}
