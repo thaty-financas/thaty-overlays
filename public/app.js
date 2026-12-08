@@ -48,7 +48,41 @@ const connectionLabel=document.querySelector('#connection-label');
 function renderTikTokConnection(data={}){const connected=Boolean(data.connected);connectionDot?.classList.toggle('connected',connected);connectionDot?.setAttribute('aria-label',connected?'Conectado':'Desconectado');connectionLabel?.classList.toggle('connected',connected);if(connectionLabel)connectionLabel.textContent=connected?'Conectado':(data.status==='connecting'?'Conectando...':'Desconectado');if(connectButton){connectButton.textContent=connected?'Desconectar':(data.status==='connecting'?'Conectando...':'Conectar');connectButton.disabled=data.status==='connecting';}if(connectInput&&data.username&&document.activeElement!==connectInput)connectInput.value='@'+data.username;}
 async function loadTikTokConnection(){try{const r=await fetch('/api/tiktok/status');if(r.ok)renderTikTokConnection(await r.json());}catch{}}
 connectForm?.addEventListener('submit',async e=>{e.preventDefault();if(connectButton?.textContent==='Desconectar'){if(connectionLabel)connectionLabel.textContent='Feche a janela da ponte no PC com Ctrl+C para desconectar.';return;}if(connectionLabel)connectionLabel.textContent='Abra o TikLive Desktop e execute bridge.mjs no PC.';});
+
 loadTikTokConnection();setInterval(loadTikTokConnection,3000);
+
+/* TikFinity local Event API: desktop app must be running on this same PC */
+let tikfinitySocket=null,tikfinityRetry=null,tikfinityStopped=false;
+function sendTikFinityEvent(event,data={}){
+ fetch('/api/tiktok/ingest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event,data})}).catch(()=>{});
+}
+function connectTikFinity(){
+ if(tikfinityStopped||tikfinitySocket?.readyState===WebSocket.OPEN||tikfinitySocket?.readyState===WebSocket.CONNECTING)return;
+ try{
+  const socket=new WebSocket('ws://localhost:21213/');
+  tikfinitySocket=socket;
+  socket.onopen=()=>{
+   const username=(connectInput?.value||'').replace(/^@/,'').trim();
+   sendTikFinityEvent('connected',{username});
+   if(connectionLabel){connectionLabel.textContent='TikFinity conectado';connectionLabel.classList.add('connected');}
+   connectionDot?.classList.add('connected');
+  };
+  socket.onmessage=event=>{
+   try{
+    const packet=JSON.parse(event.data);
+    if(packet&&typeof packet.event==='string')sendTikFinityEvent(packet.event,packet.data||{});
+   }catch(error){console.warn('TikFinity: evento inválido',error);}
+  };
+  socket.onerror=()=>{try{socket.close();}catch{}};
+  socket.onclose=()=>{
+   if(tikfinitySocket===socket)tikfinitySocket=null;
+   sendTikFinityEvent('disconnected',{});
+   if(!tikfinityStopped)tikfinityRetry=setTimeout(connectTikFinity,5000);
+  };
+ }catch(error){console.warn('TikFinity indisponível:',error);tikfinityRetry=setTimeout(connectTikFinity,5000);}
+}
+connectTikFinity();
+
 /* Backstage navigation: compact home with organized menu folders */
 const menuToggle=document.querySelector("#menu-toggle"),menuClose=document.querySelector("#menu-close"),menu=document.querySelector("#side-menu"),backdrop=document.querySelector("#menu-backdrop");
 function setMenu(open){menu?.classList.toggle("open",open);backdrop?.classList.toggle("visible",open);menu?.setAttribute("aria-hidden",String(!open));menuToggle?.setAttribute("aria-expanded",String(open));}
