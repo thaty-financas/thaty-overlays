@@ -6,6 +6,8 @@ function render(s){
  if(kind==="daily"){const d=s.dailyGoal||{},total=Math.max(0,Number(d.total)||0),target=Math.max(1,Number(d.target)||100000),pct=Math.min(100,Math.round(total/target*100));const totalEl=document.querySelector("#daily-total"),targetEl=document.querySelector("#daily-target-label"),percentEl=document.querySelector("#daily-percent"),fill=document.querySelector("#daily-fill");if(totalEl)totalEl.textContent=fmt(total);if(targetEl)targetEl.textContent=fmt(target);if(percentEl)percentEl.textContent=pct+"%";if(fill)fill.style.width=pct+"%";}
 }
 let currentState=null;
+const testMode=new URLSearchParams(location.search).get('test')==='1';
+const demoState={league:{division:'D2',diamondsToFragment:12500,fragmentsRemaining:2,rankRefreshAt:new Date(Date.now()+3600000).toISOString(),statusLabel:'RUMO À PRÓXIMA LIGA'},diamonds:{total:3700000,goal:5000000},dailyGoal:{total:3250,target:5000},supporters:{top:[{rank:1,name:'Maria Silva'},{rank:2,name:'João Pedro'},{rank:3,name:'Ana Clara'}]},likes:{top:[{rank:1,name:'Maria Silva',likes:12500},{rank:2,name:'João Pedro',likes:8700},{rank:3,name:'Ana Clara',likes:6200}]}};
 function getMessages(){
  const l=currentState?.league||{},division=l.division||"D2",diamonds=l.diamondsToFragment==null?null:Number(l.diamondsToFragment),target=l.rankRefreshAt?new Date(l.rankRefreshAt).getTime():NaN,remaining=Number.isFinite(target)?Math.max(0,target-Date.now()):null;
  const time=remaining===null?null:[Math.floor(remaining/3600000),Math.floor(remaining%3600000/60000),Math.floor(remaining%60000/1000)].map(v=>String(v).padStart(2,"0")).join(":");
@@ -27,7 +29,8 @@ let likeIndex=0;
 function showLikeMessage(){const content=document.getElementById("likes-content"),label=document.getElementById("likes-label"),message=document.getElementById("likes-message");if(!content||!label||!message)return;const items=getLikeMessages(),item=items[likeIndex%items.length];rotate(content,label,message,item);likeIndex=(likeIndex+1)%items.length;}
 
 function acceptState(s){currentState=s;render(s);if(kind==="league")showLeagueMessage();if(kind==="supporters")showSupporterMessage();if(kind==="likes")showLikeMessage();}
-if(kind==="league"){fetch("/api/state").then(r=>r.json()).then(acceptState).catch(()=>showLeagueMessage());const events=new EventSource("/api/events");events.onmessage=e=>acceptState(JSON.parse(e.data));setInterval(showLeagueMessage,4000);setInterval(updateVisibleCountdown,1000);}
+if(testMode){if(kind==="league"||kind==="supporters"||kind==="likes")acceptState(demoState);else render(demoState);if(kind==="league"){setInterval(showLeagueMessage,4000);setInterval(updateVisibleCountdown,1000);}if(kind==="supporters")setInterval(showSupporterMessage,4000);if(kind==="likes")setInterval(showLikeMessage,4000);}
+else if(kind==="league"){fetch("/api/state").then(r=>r.json()).then(acceptState).catch(()=>showLeagueMessage());const events=new EventSource("/api/events");events.onmessage=e=>acceptState(JSON.parse(e.data));setInterval(showLeagueMessage,4000);setInterval(updateVisibleCountdown,1000);}
 else if(kind==="supporters"){fetch("/api/state").then(r=>r.json()).then(acceptState).catch(()=>showSupporterMessage());const events=new EventSource("/api/events");events.onmessage=e=>acceptState(JSON.parse(e.data));setInterval(showSupporterMessage,4000);}
 else if(kind==="daily"){fetch("/api/state").then(r=>r.json()).then(render);const events=new EventSource("/api/events");events.onmessage=e=>render(JSON.parse(e.data));}
 else if(kind==="likes"){fetch("/api/state").then(r=>r.json()).then(acceptState).catch(()=>showLikeMessage());const events=new EventSource("/api/events");events.onmessage=e=>acceptState(JSON.parse(e.data));setInterval(showLikeMessage,4000);}
