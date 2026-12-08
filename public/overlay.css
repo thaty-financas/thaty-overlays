@@ -190,3 +190,44 @@ html:not(.dashboard-preview) .supporters-pill,html:not(.dashboard-preview) .like
 html:not(.dashboard-preview) .supporters-pill .pill-content,html:not(.dashboard-preview) .likes-pill .pill-content{flex:1 1 auto!important;width:auto!important;max-width:100%!important;min-width:0!important}
 html:not(.dashboard-preview) .supporters-pill .pill-label,html:not(.dashboard-preview) .likes-pill .pill-label{font-size:9px!important;line-height:1.2!important;letter-spacing:1.3px!important;white-space:normal!important}
 html:not(.dashboard-preview) .supporters-pill .pill-message,html:not(.dashboard-preview) .likes-pill .pill-message{font-size:16px!important;line-height:1.25!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important}
+
+
+/* Diamonds overlay: compact horizontal card that fits a LIVE browser source without clipping */
+html:not(.dashboard-preview) .diamond-frame{
+  display:inline-flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  width:360px!important;
+  min-width:0!important;
+  max-width:calc(100vw - 12px)!important;
+  min-height:0!important;
+  padding:12px 17px 11px!important;
+  border-radius:15px!important;
+  overflow:visible!important;
+}
+html:not(.dashboard-preview) .diamond-frame strong{
+  display:block!important;
+  margin:0!important;
+  font-size:42px!important;
+  line-height:1.12!important;
+  letter-spacing:-1px!important;
+  white-space:nowrap!important;
+}
+html:not(.dashboard-preview) .diamond-frame small{
+  display:block!important;
+  margin-top:3px!important;
+  font-size:9px!important;
+  line-height:1.25!important;
+  letter-spacing:1.5px!important;
+  white-space:nowrap!important;
+}
+html:not(.dashboard-preview) .diamond-frame .overlay-progress{
+  height:8px!important;
+  margin-top:9px!important;
+}
+html:not(.dashboard-preview) .diamond-frame .overlay-meta{
+  margin-top:7px!important;
+  font-size:10px!important;
+  line-height:1.2!important;
+}
+html:not(.dashboard-preview) .diamond-frame .overlay-meta b{font-size:13px!important}
