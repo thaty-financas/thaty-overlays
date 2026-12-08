@@ -14,8 +14,15 @@ let state = {
   likes: { top: [], updatedAt: Date.now() },
   dailyGoal: { total: 0, target: 100000, updatedAt: Date.now() }
 };
+const DATA_DIR = "/data";
+const DATA_FILE = path.join(DATA_DIR, "overlay-state.json");
+try {
+  const saved = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
+  state = { ...state, ...saved, dailyGoal: { ...state.dailyGoal, ...(saved.dailyGoal || {}) } };
+} catch {}
 const clients = new Set();
 function publish() {
+  try { fs.mkdirSync(DATA_DIR, { recursive: true }); fs.writeFileSync(DATA_FILE, JSON.stringify(state)); } catch (error) { console.error("Could not persist overlay state:", error); }
   const payload = `data: ${JSON.stringify(state)}\n\n`;
   for (const res of clients) res.write(payload);
 }
