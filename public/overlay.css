@@ -170,3 +170,12 @@ html.dashboard-preview [data-overlay="league"]{transform:translate(-50%,-50%) sc
 html.dashboard-preview [data-overlay="diamonds"]{transform:translate(-50%,-50%) scale(.68)!important}
 html.dashboard-preview [data-overlay="supporters"],html.dashboard-preview [data-overlay="likes"]{transform:translate(-50%,-50%) scale(.62)!important}
 html.dashboard-preview [data-overlay="daily"]{transform:translate(-50%,-50%) scale(.47)!important}
+
+
+/* Compact, native-resolution ticker bars for LIVE Studio */
+html:not(.dashboard-preview) .league-pill{display:inline-flex;width:max-content!important;min-width:0!important;max-width:520px!important;min-height:64px!important;padding:11px 16px!important;gap:10px!important;border-radius:14px!important}
+html:not(.dashboard-preview) .league-pill .pill-message{font-size:19px!important;line-height:1.15!important}
+html:not(.dashboard-preview) .league-pill .pill-label{font-size:9px!important;letter-spacing:1.6px!important}
+html:not(.dashboard-preview) .supporters-pill,html:not(.dashboard-preview) .likes-pill{display:inline-flex;width:max-content!important;min-width:0!important;max-width:500px!important;min-height:60px!important;padding:10px 15px!important;gap:9px!important;border-radius:13px!important}
+html:not(.dashboard-preview) .supporters-pill .pill-message,html:not(.dashboard-preview) .likes-pill .pill-message{font-size:18px!important;line-height:1.15!important}
+html:not(.dashboard-preview) .supporters-pill .pill-label,html:not(.dashboard-preview) .likes-pill .pill-label{font-size:9px!important;letter-spacing:1.5px!important}
