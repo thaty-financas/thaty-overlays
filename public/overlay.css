@@ -81,3 +81,7 @@
 
 /* Stronger typography for live readability */
 .daily-arc-heading{font-weight:900;letter-spacing:2.2px;text-shadow:0 1px 5px rgba(0,0,0,.45)}.daily-arc-percent{font-weight:900;text-shadow:0 2px 8px rgba(0,0,0,.65),0 0 18px rgba(141,234,244,.35)}.daily-arc-target span,.daily-arc-target small{font-weight:800}.daily-arc-target b{font-weight:900;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+
+/* Tighten daily goal card footprint around its content */
+.daily-arc-frame{width:max-content;min-width:0;max-width:330px;padding:14px 17px 13px;border-radius:16px;align-items:stretch}.daily-arc-heading{text-align:center;font-size:11px}.daily-arc-wrap{width:270px;max-width:100%;height:148px;margin:2px auto -2px}.daily-arc-target{margin-top:2px;gap:7px;justify-content:center}.daily-arc-top{gap:8px}
+@media(max-width:360px){.daily-arc-frame{max-width:290px;padding:12px 13px}.daily-arc-wrap{width:245px;height:135px}}
