@@ -50,3 +50,11 @@
 .pill-label{font-size:6px;letter-spacing:1.2px}
 .pill-message{font-size:11px;line-height:1.1;letter-spacing:0}
 @media(max-width:420px){.league-pill{min-height:36px;padding:5px 9px;gap:6px}.pill-message{font-size:10px}}
+
+/* Compact Top 3 supporters ticker — same Dark Glass look as League */
+.supporters-pill{max-width:300px;min-height:38px;padding:6px 10px;gap:7px;border-radius:10px}
+.supporters-pill:after{top:8px;bottom:8px;width:2px}
+.supporters-pill .pill-live-dot{width:5px;height:5px;flex-basis:5px}
+.supporters-pill .pill-label{font-size:6px;letter-spacing:1.2px}
+.supporters-pill .pill-message{font-size:11px;line-height:1.1;letter-spacing:0}
+@media(max-width:420px){.supporters-pill{min-height:36px;padding:5px 9px;gap:6px}.supporters-pill .pill-message{font-size:10px}}
