@@ -143,3 +143,11 @@ html.dashboard-preview [data-overlay="league"]{transform:scale(.60)}
 html.dashboard-preview [data-overlay="diamonds"]{transform:scale(.72)}
 html.dashboard-preview [data-overlay="supporters"],html.dashboard-preview [data-overlay="likes"]{transform:scale(.66)}
 html.dashboard-preview [data-overlay="daily"]{transform:scale(.49)}
+
+
+/* Balanced dashboard card previews — no oversized blank canvas */
+html.dashboard-preview [data-overlay="league"]{transform:scale(.62)}
+html.dashboard-preview [data-overlay="diamonds"]{transform:scale(.68)}
+html.dashboard-preview [data-overlay="supporters"],html.dashboard-preview [data-overlay="likes"]{transform:scale(.62)}
+html.dashboard-preview [data-overlay="daily"]{transform:scale(.47)}
+html.dashboard-preview body{background:transparent!important}
