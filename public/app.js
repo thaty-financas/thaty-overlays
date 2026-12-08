@@ -52,10 +52,11 @@ loadTikTokConnection();
 /* Backstage navigation: compact home with organized menu folders */
 const menuToggle=document.querySelector("#menu-toggle"),menuClose=document.querySelector("#menu-close"),menu=document.querySelector("#side-menu"),backdrop=document.querySelector("#menu-backdrop");
 function setMenu(open){menu?.classList.toggle("open",open);backdrop?.classList.toggle("visible",open);menu?.setAttribute("aria-hidden",String(!open));menuToggle?.setAttribute("aria-expanded",String(open));}
-function showView(view){document.querySelectorAll("[data-view-panel]").forEach(panel=>{const active=panel.dataset.viewPanel===view;panel.hidden=!active;panel.classList.toggle("active",active);});document.querySelectorAll(".menu-link").forEach(link=>link.classList.toggle("active",link.dataset.view===view));setMenu(false);window.scrollTo({top:0,behavior:"smooth"});}
+function showView(view){if(["home","overlays","personal"].includes(view)){try{localStorage.setItem("thatyBackstageActiveView",view)}catch{}}document.querySelectorAll("[data-view-panel]").forEach(panel=>{const active=panel.dataset.viewPanel===view;panel.hidden=!active;panel.classList.toggle("active",active);});document.querySelectorAll(".menu-link").forEach(link=>link.classList.toggle("active",link.dataset.view===view));setMenu(false);window.scrollTo({top:0,behavior:"smooth"});}
 menuToggle?.addEventListener("click",()=>setMenu(!menu.classList.contains("open")));
 menuClose?.addEventListener("click",()=>setMenu(false));backdrop?.addEventListener("click",()=>setMenu(false));
 document.querySelectorAll("[data-view]").forEach(button=>button.addEventListener("click",()=>showView(button.dataset.view)));
+try{const savedView=localStorage.getItem("thatyBackstageActiveView");if(["home","overlays","personal"].includes(savedView))showView(savedView);}catch{}
 
 setInterval(refresh,60000);
 
