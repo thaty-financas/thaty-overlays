@@ -14,16 +14,39 @@ let state = {
   supporters: { top: [], updatedAt: Date.now() },
   likes: { top: [], updatedAt: Date.now() },
   dailyGoal: { total: 0, target: 100000, updatedAt: Date.now() },
-  tiktok: { username: "", connected: false, status: "disconnected" }
+  tiktok: { username: "", connected: false, status: "disconnected" },
+  liveStats: { months: {}, currentSessionStartedAt: null }
 };
 const DATA_DIR = "/data";
 const DATA_FILE = path.join(DATA_DIR, "overlay-state.json");
 try {
   const saved = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
-  state = { ...state, ...saved, dailyGoal: { ...state.dailyGoal, ...(saved.dailyGoal || {}) } };
+  state = { ...state, ...saved, dailyGoal: { ...state.dailyGoal, ...(saved.dailyGoal || {}) }, liveStats: { ...state.liveStats, ...(saved.liveStats || {}) } };
 } catch {}
 const clients = new Set();
 let liveConnection = null;
+
+function saoPauloMonth(date = new Date()) { return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit" }).format(date); }
+function saoPauloDay(date = new Date()) { return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).format(date); }
+function startLiveSession() {
+  if (state.liveStats.currentSessionStartedAt) return;
+  const now = Date.now(), month = saoPauloMonth(new Date(now)), day = saoPauloDay(new Date(now));
+  const record = state.liveStats.months[month] ||= { seconds: 0, days: [] };
+  if (!record.days.includes(day)) record.days.push(day);
+  state.liveStats.currentSessionStartedAt = now;
+  publish();
+}
+function finishLiveSession() {
+  const started = Number(state.liveStats.currentSessionStartedAt);
+  if (!started) return;
+  const seconds = Math.max(0, Math.floor((Date.now() - started) / 1000));
+  const month = saoPauloMonth(new Date(started));
+  const record = state.liveStats.months[month] ||= { seconds: 0, days: [] };
+  record.seconds = Math.max(0, Number(record.seconds) || 0) + seconds;
+  state.liveStats.currentSessionStartedAt = null;
+  publish();
+}
+
 function publish() {
   try { fs.mkdirSync(DATA_DIR, { recursive: true }); fs.writeFileSync(DATA_FILE, JSON.stringify(state)); } catch (error) { console.error("Could not persist overlay state:", error); }
   const payload = `data: ${JSON.stringify(state)}\n\n`;
@@ -84,6 +107,7 @@ app.post("/api/tiktok/event", (req, res) => {
 });
 app.get("/api/tiktok/status", (_req, res) => res.json({ username: state.tiktok.username, connected: state.tiktok.connected, status: state.tiktok.status }));
 app.post("/api/tiktok/disconnect", async (_req, res) => {
+  finishLiveSession();
   try { if (liveConnection) await liveConnection.disconnect(); } catch {}
   liveConnection = null;
   state.tiktok = { username: "", connected: false, status: "disconnected" };
@@ -93,15 +117,17 @@ app.post("/api/tiktok/connect", async (req, res) => {
   const username = String(req.body?.username || "").trim().replace(/^@/, "").replace(/[^a-zA-Z0-9._]/g, "").slice(0, 30);
   if (!username) return res.status(400).json({ error: "Digite um @ válido do TikTok." });
   try {
+    finishLiveSession();
     if (liveConnection) { try { await liveConnection.disconnect(); } catch {} }
     state.tiktok = { username, connected: false, status: "connecting" }; publish();
     const connection = new TikTokLiveConnection(username, { fetchRoomInfoOnConnect: true, enableExtendedGiftInfo: true });
     liveConnection = connection;
-    connection.on("disconnected", () => { if (liveConnection === connection) { state.tiktok.connected = false; state.tiktok.status = "disconnected"; publish(); } });
+    connection.on("disconnected", () => { if (liveConnection === connection) { finishLiveSession(); state.tiktok.connected = false; state.tiktok.status = "disconnected"; publish(); } });
+    connection.on("streamEnd", () => { if (liveConnection === connection) finishLiveSession(); });
     connection.on("error", ({ exception } = {}) => { console.error("TikTok LIVE connection error:", exception || "unknown"); });
     await connection.connect();
     if (liveConnection !== connection) return res.status(409).json({ error: "Conexão substituída por outra solicitação." });
-    state.tiktok = { username, connected: true, status: "connected" }; publish();
+    state.tiktok = { username, connected: true, status: "connected" }; startLiveSession(); publish();
     res.json({ ok: true, ...state.tiktok });
   } catch (error) {
     if (liveConnection) { try { await liveConnection.disconnect(); } catch {} }
