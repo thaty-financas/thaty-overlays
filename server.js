@@ -7,7 +7,7 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json({ limit: "256kb" }));
 app.use(express.static(path.join(__dirname, "public")));
 let state = {
-  league: { title: "LIGA DA LIVE", team: "THATY", points: 0, opponent: "ADVERSÁRIO", opponentPoints: 0, updatedAt: Date.now() },
+  league: { division: "D2", diamondsToFragment: null, fragmentsRemaining: 2, rankRefreshAt: null, statusLabel: "RUMO À PRÓXIMA LIGA", updatedAt: Date.now() },
   diamonds: { total: 3700000, goal: 5000000, updatedAt: Date.now() }
 };
 const clients = new Set();
@@ -28,8 +28,12 @@ app.post("/api/tiktok/event", (req, res) => {
   const body = req.body || {};
   if (body.type === "diamonds" && Number.isFinite(Number(body.total))) state.diamonds.total = Math.max(0, Number(body.total));
   if (body.type === "league") {
-    const allowed = ["title", "team", "points", "opponent", "opponentPoints"];
-    for (const key of allowed) if (body[key] !== undefined) state.league[key] = ["points", "opponentPoints"].includes(key) ? Number(body[key]) : String(body[key]).slice(0, 48);
+    const allowed = ["division", "diamondsToFragment", "fragmentsRemaining", "rankRefreshAt", "statusLabel"];
+    for (const key of allowed) if (body[key] !== undefined) {
+      if (["diamondsToFragment", "fragmentsRemaining"].includes(key)) state.league[key] = body[key] === null ? null : Math.max(0, Number(body[key]));
+      else if (key === "rankRefreshAt") state.league[key] = body[key] === null ? null : String(body[key]).slice(0, 40);
+      else state.league[key] = String(body[key]).slice(0, 48);
+    }
   }
   if (!["diamonds", "league"].includes(body.type)) return res.status(400).json({ error: "Unknown event type" });
   state[body.type].updatedAt = Date.now();
