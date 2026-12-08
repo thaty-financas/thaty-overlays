@@ -25,7 +25,7 @@
 .league-pill:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(41,211,235,.12),transparent 48%,rgba(180,91,255,.15));pointer-events:none}
 .league-pill:after{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 5px 5px 0;background:linear-gradient(#4ce9f6,#b58aff);box-shadow:0 0 12px #51dff5}
 .pill-live-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#55e7f2;box-shadow:0 0 10px #55e7f2;animation:pillPulse 1.8s ease-in-out infinite}
-.pill-content{display:flex;flex-direction:column;gap:3px;min-width:0;opacity:1;transform:translateY(0);transition:opacity .28s ease,transform .28s ease}
+.pill-content{display:flex;flex-direction:column;gap:3px;min-width:0;opacity:1;transform:translateY(0);transition:opacity .55s cubic-bezier(.22,.61,.36,1),transform .55s cubic-bezier(.22,.61,.36,1)}
 .pill-content.is-changing{opacity:0;transform:translateY(7px)}
 .pill-label{font-size:8px;line-height:1;letter-spacing:2px;font-weight:800;color:#79e8f4;white-space:nowrap}
 .pill-message{font-size:16px;line-height:1.15;letter-spacing:.1px;color:#fff;font-weight:800;white-space:nowrap;text-shadow:0 0 14px rgba(89,215,255,.16);font-variant-numeric:tabular-nums}
