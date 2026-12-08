@@ -2,7 +2,6 @@ import express from "express";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import fs from "node:fs";
-import { TikTokLiveConnection } from "tiktok-live-connector";
 const app = express();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 3000;
@@ -24,7 +23,6 @@ try {
   state = { ...state, ...saved, dailyGoal: { ...state.dailyGoal, ...(saved.dailyGoal || {}) }, liveStats: { ...state.liveStats, ...(saved.liveStats || {}) } };
 } catch {}
 const clients = new Set();
-let liveConnection = null;
 
 function saoPauloMonth(date = new Date()) { return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit" }).format(date); }
 function saoPauloDay(date = new Date()) { return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).format(date); }
@@ -106,36 +104,18 @@ app.post("/api/tiktok/event", (req, res) => {
   res.json({ ok: true, state });
 });
 app.get("/api/tiktok/status", (_req, res) => res.json({ username: state.tiktok.username, connected: state.tiktok.connected, status: state.tiktok.status }));
-app.post("/api/tiktok/disconnect", async (_req, res) => {
-  finishLiveSession();
-  try { if (liveConnection) await liveConnection.disconnect(); } catch {}
-  liveConnection = null;
-  state.tiktok = { username: "", connected: false, status: "disconnected" };
+app.post("/api/tiktok/local-status", (req, res) => {
+  if (!process.env.EVENT_TOKEN || req.get("x-event-token") !== process.env.EVENT_TOKEN) return res.status(401).json({ error: "Unauthorized connector" });
+  const username = String(req.body?.username || "").trim().replace(/^@/, "").slice(0, 30);
+  const connected = Boolean(req.body?.connected);
+  state.tiktok = { username: connected ? username : "", connected, status: connected ? "connected" : "disconnected" };
+  if (connected) startLiveSession(); else finishLiveSession();
   publish(); res.json({ ok: true, ...state.tiktok });
 });
-app.post("/api/tiktok/connect", async (req, res) => {
-  const username = String(req.body?.username || "").trim().replace(/^@/, "").replace(/[^a-zA-Z0-9._]/g, "").slice(0, 30);
-  if (!username) return res.status(400).json({ error: "Digite um @ válido do TikTok." });
-  try {
-    finishLiveSession();
-    if (liveConnection) { try { await liveConnection.disconnect(); } catch {} }
-    state.tiktok = { username, connected: false, status: "connecting" }; publish();
-    const connection = new TikTokLiveConnection(username, { fetchRoomInfoOnConnect: true, enableExtendedGiftInfo: true });
-    liveConnection = connection;
-    connection.on("disconnected", () => { if (liveConnection === connection) { finishLiveSession(); state.tiktok.connected = false; state.tiktok.status = "disconnected"; publish(); } });
-    connection.on("streamEnd", () => { if (liveConnection === connection) finishLiveSession(); });
-    connection.on("error", ({ exception } = {}) => { console.error("TikTok LIVE connection error:", exception || "unknown"); });
-    await connection.connect();
-    if (liveConnection !== connection) return res.status(409).json({ error: "Conexão substituída por outra solicitação." });
-    state.tiktok = { username, connected: true, status: "connected" }; startLiveSession(); publish();
-    res.json({ ok: true, ...state.tiktok });
-  } catch (error) {
-    if (liveConnection) { try { await liveConnection.disconnect(); } catch {} }
-    liveConnection = null;
-    state.tiktok = { username, connected: false, status: "disconnected" }; publish();
-    const message = String(error?.message || "Não foi possível conectar à LIVE.");
-    res.status(502).json({ error: message.includes("offline") || message.includes("live") ? "Esse perfil não está ao vivo agora. Tente novamente quando iniciar a LIVE." : "Não foi possível conectar. Confira o @ e tente novamente." });
-  }
+app.post("/api/tiktok/disconnect", (_req, res) => {
+  finishLiveSession();
+  state.tiktok = { username: "", connected: false, status: "disconnected" };
+  publish(); res.json({ ok: true, ...state.tiktok });
 });
 app.get("/health", (_req, res) => res.json({ ok: true }));
 app.get("*", (_req, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
