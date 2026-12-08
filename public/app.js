@@ -15,6 +15,17 @@ function applyState(s){
  setText("#preview-remaining",remaining?"FALTAM "+remaining.toLocaleString("pt-BR")+" PARA 5 MILHÕES":"META DA PLAQUINHA ALCANÇADA!");
  const pfill=document.querySelector("#preview-fill");if(pfill)pfill.style.width=pct+"%";
  const daily=s.dailyGoal||{};const targetInput=document.querySelector("#daily-target");if(targetInput&&document.activeElement!==targetInput)targetInput.value=Number(daily.target)||100000;
+
+ const stats=s.liveStats||{},monthKey=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit"}).format(new Date()),month=stats.months?.[monthKey]||{seconds:0,days:[]};
+ const elapsed=stats.currentSessionStartedAt?Math.max(0,Math.floor((Date.now()-Number(stats.currentSessionStartedAt))/1000)):0;
+ const seconds=(Number(month.seconds)||0)+elapsed,days=Array.isArray(month.days)?month.days.length:0,hours=seconds/3600;
+ const dayPct=Math.min(100,Math.round(days/20*100)),hourPct=Math.min(100,Math.round(hours/80*100));
+ setText("#live-days",days+" / 20");setText("#live-hours",hours.toFixed(1).replace(".",",")+"h / 80h");
+ setText("#live-month-label",new Intl.DateTimeFormat("pt-BR",{month:"long",year:"numeric",timeZone:"America/Sao_Paulo"}).format(new Date()).toUpperCase());
+ setText("#live-days-note",dayPct+"% da meta mensal");setText("#live-hours-note",hourPct+"% da meta mensal");
+ const df=document.querySelector("#live-days-fill"),hf=document.querySelector("#live-hours-fill");if(df)df.style.width=dayPct+"%";if(hf)hf.style.width=hourPct+"%";
+ setText("#live-diamonds",total.toLocaleString("pt-BR"));setText("#live-tracking-status",stats.currentSessionStartedAt?"LIVE conectada: tempo sendo contabilizado.":"Conecte sua LIVE pelo painel para registrar automaticamente os dias e as horas.");
+
  const l=s.league||{};
  setText("#preview-division",l.division||"D2");setText("#home-division",l.division||"D2");setText("#home-fragments",(l.fragmentsRemaining==null?"—":l.fragmentsRemaining)+" fragmentos para subir");
  setText("#preview-diamonds-left",l.diamondsToFragment==null?"—":Number(l.diamondsToFragment).toLocaleString("pt-BR"));
@@ -45,3 +56,5 @@ function showView(view){document.querySelectorAll("[data-view-panel]").forEach(p
 menuToggle?.addEventListener("click",()=>setMenu(!menu.classList.contains("open")));
 menuClose?.addEventListener("click",()=>setMenu(false));backdrop?.addEventListener("click",()=>setMenu(false));
 document.querySelectorAll("[data-view]").forEach(button=>button.addEventListener("click",()=>showView(button.dataset.view)));
+
+setInterval(refresh,60000);
