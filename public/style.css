@@ -58,3 +58,64 @@ footer{padding:35px 0 15px}
 
 /* TikTok connection bar */
 .topbar{position:relative}.tiktok-connect{display:flex;align-items:center;gap:9px;padding:7px 9px;border:1px solid #3d4a73;border-radius:14px;background:#0d1429;min-width:0}.connection-dot{width:10px;height:10px;flex:0 0 10px;border-radius:50%;background:#ff4d65;box-shadow:0 0 10px #ff4d6577}.connection-dot.connected{background:#28d7a2;box-shadow:0 0 12px #28d7a2aa}.tiktok-connect input{width:145px;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:600 12px 'DM Sans';}.tiktok-connect input::placeholder{color:#8991ad}.tiktok-connect button{border:0;border-radius:9px;padding:9px 13px;background:linear-gradient(100deg,#25d9e8,#35bde0);color:#071321;font:800 11px 'DM Sans';cursor:pointer;white-space:nowrap}.tiktok-connect button:disabled{opacity:.6;cursor:wait}.connection-label{font-size:9px;color:#ff8292;white-space:nowrap}.connection-label.connected{color:#28d7a2}@media(max-width:700px){.topbar{height:auto;min-height:72px;flex-wrap:wrap;padding:10px 14px;gap:9px}.top-left{order:1}.top-title{order:2;margin-right:auto}.top-actions{order:3}.tiktok-connect{order:4;width:100%;padding:7px 9px}.tiktok-connect input{flex:1;width:auto}.connection-label{margin-left:auto}}@media(min-width:701px){.topbar{gap:14px}.tiktok-connect{margin-left:auto}.connection-label{display:none}}
+
+/* Mobile viewport fit — prevent the dashboard from rendering wider than the phone */
+html{width:100%;max-width:100%;overflow-x:clip}
+body{width:100%;max-width:100%;min-width:0;overflow-x:clip}
+@media(max-width:700px){
+  .topbar,.dashboard{width:100%;max-width:100%;min-width:0}
+  .topbar{padding-left:12px;padding-right:12px}
+  .top-left,.top-title,.top-actions{min-width:0}
+  .top-title{letter-spacing:1.4px;font-size:clamp(11px,3.4vw,14px)}
+  .top-title span:last-child{white-space:nowrap}
+  .tiktok-connect{width:100%;max-width:100%;min-width:0}
+  .dashboard{padding-left:12px;padding-right:12px}
+  .page-title,.summary,.daily-goal-panel,.section-heading,.cards,.card,.help{min-width:0;max-width:100%}
+  .summary-head{flex-wrap:wrap;min-width:0}
+  .summary-head>div:nth-child(2){flex:1;min-width:0}
+  .summary-head h2,.summary-head small{overflow-wrap:anywhere}
+  .status{margin-left:auto;white-space:nowrap}
+  .hero-progress,.hero-number,.hero-target,.goal-summary{min-width:0;max-width:100%}
+  .hero-number strong{font-size:clamp(38px,12vw,58px);letter-spacing:-1.5px;overflow-wrap:anywhere}
+  .goal-caption{gap:8px;min-width:0}
+  .goal-caption span{min-width:0;overflow-wrap:anywhere}
+  .goal-bottom{gap:8px;flex-wrap:wrap}
+  .daily-goal-panel{grid-template-columns:minmax(0,1fr);width:100%}
+  .daily-goal-copy,.daily-goal-controls,.daily-goal-preview{min-width:0;max-width:100%}
+  .daily-input-row{width:100%;min-width:0}
+  .daily-input-row input{min-width:0;max-width:100%}
+  .daily-input-row button{flex:0 0 auto}
+  .daily-goal-preview{flex-wrap:wrap}
+  .section-heading{gap:10px;align-items:center}
+  .section-heading>div{min-width:0}
+  .count{white-space:nowrap}
+  .cards{grid-template-columns:minmax(0,1fr)}
+  .card{width:100%;min-width:0}
+  .preview{max-width:100%;min-width:0}
+  .league-mini-main{gap:clamp(10px,5vw,24px);min-width:0}
+  .league-mini-main>div{min-width:0}
+  .league-mini-main b{font-size:clamp(17px,5vw,25px);overflow-wrap:anywhere}
+  .league-mini-footer{gap:8px;flex-wrap:wrap}
+  .actions{width:100%;min-width:0}
+  .actions .btn{min-width:0;flex:1 1 0;white-space:normal;text-align:center}
+  .help{width:100%;gap:10px}
+  .help>div:last-child{min-width:0}
+}
+@media(max-width:380px){
+  .topbar{gap:7px}
+  .top-left{gap:8px}
+  .avatar{width:36px;height:36px;font-size:20px}
+  .hamb{font-size:22px}
+  .top-title{font-size:10px;letter-spacing:1px;gap:4px}
+  .top-actions{font-size:19px;gap:9px}
+  .dashboard{padding-left:10px;padding-right:10px}
+  .summary{padding:18px 14px}
+  .summary-head h2{font-size:10px}
+  .status{font-size:7px;padding:6px}
+  .hero-number strong{font-size:clamp(34px,11vw,44px)}
+  .goal-caption{font-size:8px}
+  .daily-input-row{flex-wrap:wrap}
+  .daily-input-row button{width:100%}
+  .actions{flex-direction:column}
+  .actions .btn{width:100%}
+}
