@@ -108,7 +108,7 @@ app.post("/api/tiktok/ingest", (req, res) => {
   if (origin !== "https://thaty-overlays-production.up.railway.app") return res.status(403).json({ error: "Origin not allowed" });
   const event = req.body?.event;
   const data = req.body?.data || {};
-  if (!["gift", "like", "follow", "share", "chat", "roomUser", "subscribe"].includes(event)) return res.status(400).json({ error: "Unsupported event" });
+  if (!["connected", "disconnected", "gift", "like", "follow", "share", "chat", "roomUser", "subscribe"].includes(event)) return res.status(400).json({ error: "Unsupported event" });
   const name = String(data.nickname || data.uniqueId || data.username || "Visitante").trim().slice(0, 32);
   const now = Date.now();
   if (event === "gift") {
