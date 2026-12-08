@@ -21,3 +21,8 @@ function applyState(s){
 }
 async function refresh(){try{applyState(await(await fetch("/api/state")).json())}catch{}}
 refresh();const stream=new EventSource("/api/events");stream.onmessage=e=>applyState(JSON.parse(e.data));
+
+const dailyTarget=document.querySelector("#daily-target");
+const dailyStatus=document.querySelector("#daily-save-status");
+const saveDaily=document.querySelector("#save-daily-target");
+if(saveDaily)saveDaily.addEventListener("click",async()=>{const target=Number(dailyTarget?.value);if(!Number.isFinite(target)||target<1){if(dailyStatus)dailyStatus.textContent="Informe uma meta válida.";return;}saveDaily.disabled=true;try{const response=await fetch("/api/daily-goal",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({target})});if(!response.ok)throw new Error("save");if(dailyStatus)dailyStatus.textContent="Meta diária salva!";}catch{if(dailyStatus)dailyStatus.textContent="Não foi possível salvar agora.";}finally{saveDaily.disabled=false;}});
