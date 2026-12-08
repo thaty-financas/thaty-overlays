@@ -1,3 +1,4 @@
+const params=new URLSearchParams(location.search);const previewMode=params.get("preview")==="1";if(previewMode)document.documentElement.classList.add("dashboard-preview");
 const root=document.querySelector("[data-overlay]");const kind=root?.dataset.overlay;
 function fmt(n){return Number(n||0).toLocaleString("pt-BR")}
 function render(s){
