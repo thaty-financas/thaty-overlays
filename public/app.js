@@ -58,3 +58,16 @@ menuClose?.addEventListener("click",()=>setMenu(false));backdrop?.addEventListen
 document.querySelectorAll("[data-view]").forEach(button=>button.addEventListener("click",()=>showView(button.dataset.view)));
 
 setInterval(refresh,60000);
+
+
+/* In-app overlay preview */
+const viewer=document.querySelector('#overlay-viewer');
+const viewerFrame=document.querySelector('#overlay-viewer-frame');
+const viewerTitle=document.querySelector('#overlay-viewer-title');
+const viewerFull=document.querySelector('#overlay-open-full');
+const overlayNames={'/overlay/league':'Minha Liga','/overlay/diamonds':'Overlay de Diamantes','/overlay/supporters':'Top 3 Apoiadores','/overlay/likes':'Top 3 Curtidas','/overlay/daily':'Meta de diamantes do dia'};
+function closeOverlayPreview(){if(!viewer)return;viewer.classList.remove('visible');viewer.setAttribute('aria-hidden','true');if(viewerFrame)viewerFrame.src='about:blank';document.body.classList.remove('preview-open');}
+document.querySelectorAll('[data-preview]').forEach(button=>button.addEventListener('click',()=>{const path=button.dataset.preview;if(!viewer||!viewerFrame)return;viewerFrame.src=path;viewerTitle.textContent=overlayNames[path]||'Pré-visualização';viewerFull.href=path;viewer.classList.add('visible');viewer.setAttribute('aria-hidden','false');document.body.classList.add('preview-open');}));
+document.querySelector('#overlay-viewer-close')?.addEventListener('click',closeOverlayPreview);
+viewer?.querySelector('[data-preview-close]')?.addEventListener('click',closeOverlayPreview);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOverlayPreview();});
