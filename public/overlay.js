@@ -3,6 +3,7 @@ function fmt(n){return Number(n||0).toLocaleString("pt-BR")}
 function render(s){
  if(kind==="league"){window.leagueOverlayState=s.league||{}}
  if(kind==="diamonds"){const data=s.diamonds||{},total=Number(data.total)||0,goal=Number(data.goal)||5000000,pct=Math.min(100,Math.round(total/goal*100)),remaining=Math.max(0,goal-total);document.querySelector("#total").textContent=fmt(total);document.querySelector("#fill").style.width=pct+"%";document.querySelector("#percent").textContent=pct+"%";document.querySelector("#remaining").textContent=remaining?"FALTAM "+fmt(remaining):"META ALCANÇADA!";}
+ if(kind==="daily"){const d=s.dailyGoal||{},total=Number(d.total)||0,target=Number(d.target)||100000,pct=Math.min(100,Math.round(total/target*100)),remaining=Math.max(0,target-total);document.querySelector("#daily-total").textContent=fmt(total);document.querySelector("#daily-target-label").textContent=fmt(target);document.querySelector("#daily-percent").textContent=pct+"%";document.querySelector("#daily-remaining").textContent=remaining? "FALTAM "+fmt(remaining):"META BATIDA!";const arc=document.querySelector("#daily-arc-progress");if(arc)arc.style.strokeDashoffset=String(251.2-(251.2*pct/100));}
 }
 let currentState=null;
 function getMessages(){
@@ -28,5 +29,6 @@ function showLikeMessage(){const content=document.getElementById("likes-content"
 function acceptState(s){currentState=s;render(s);if(kind==="league")showLeagueMessage();if(kind==="supporters")showSupporterMessage();if(kind==="likes")showLikeMessage();}
 if(kind==="league"){fetch("/api/state").then(r=>r.json()).then(acceptState).catch(()=>showLeagueMessage());const events=new EventSource("/api/events");events.onmessage=e=>acceptState(JSON.parse(e.data));setInterval(showLeagueMessage,4000);setInterval(updateVisibleCountdown,1000);}
 else if(kind==="supporters"){fetch("/api/state").then(r=>r.json()).then(acceptState).catch(()=>showSupporterMessage());const events=new EventSource("/api/events");events.onmessage=e=>acceptState(JSON.parse(e.data));setInterval(showSupporterMessage,4000);}
+else if(kind==="daily"){fetch("/api/state").then(r=>r.json()).then(render);const events=new EventSource("/api/events");events.onmessage=e=>render(JSON.parse(e.data));}
 else if(kind==="likes"){fetch("/api/state").then(r=>r.json()).then(acceptState).catch(()=>showLikeMessage());const events=new EventSource("/api/events");events.onmessage=e=>acceptState(JSON.parse(e.data));setInterval(showLikeMessage,4000);}
 else{fetch("/api/state").then(r=>r.json()).then(render);const events=new EventSource("/api/events");events.onmessage=e=>render(JSON.parse(e.data));}
