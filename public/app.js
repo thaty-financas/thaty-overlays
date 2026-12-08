@@ -27,3 +27,14 @@ const dailyTarget=document.querySelector("#daily-target");
 const dailyStatus=document.querySelector("#daily-save-status");
 const saveDaily=document.querySelector("#save-daily-target");
 if(saveDaily)saveDaily.addEventListener("click",async()=>{const target=Number(dailyTarget?.value);if(!Number.isFinite(target)||target<1){if(dailyStatus)dailyStatus.textContent="Informe uma meta válida.";return;}saveDaily.disabled=true;try{const response=await fetch("/api/daily-goal",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({target})});if(!response.ok)throw new Error("save");if(dailyStatus)dailyStatus.textContent="Meta diária salva!";}catch{if(dailyStatus)dailyStatus.textContent="Não foi possível salvar agora.";}finally{saveDaily.disabled=false;}});
+
+
+const connectForm=document.querySelector('#tiktok-connect-form');
+const connectInput=document.querySelector('#tiktok-username');
+const connectButton=document.querySelector('#tiktok-connect-button');
+const connectionDot=document.querySelector('#connection-dot');
+const connectionLabel=document.querySelector('#connection-label');
+function renderTikTokConnection(data={}){const connected=Boolean(data.connected);connectionDot?.classList.toggle('connected',connected);connectionDot?.setAttribute('aria-label',connected?'Conectado':'Desconectado');connectionLabel?.classList.toggle('connected',connected);if(connectionLabel)connectionLabel.textContent=connected?'Conectado':(data.status==='connecting'?'Conectando...':'Desconectado');if(connectButton){connectButton.textContent=connected?'Desconectar':(data.status==='connecting'?'Conectando...':'Conectar');connectButton.disabled=data.status==='connecting';}if(connectInput&&data.username&&document.activeElement!==connectInput)connectInput.value='@'+data.username;}
+async function loadTikTokConnection(){try{const r=await fetch('/api/tiktok/status');if(r.ok)renderTikTokConnection(await r.json());}catch{}}
+connectForm?.addEventListener('submit',async e=>{e.preventDefault();if(connectButton?.textContent==='Desconectar'){try{await fetch('/api/tiktok/disconnect',{method:'POST'});}catch{}await loadTikTokConnection();return;}const username=(connectInput?.value||'').trim().replace(/^@/, '').replace(/[^a-zA-Z0-9._]/g,'');if(!username){if(connectionLabel)connectionLabel.textContent='Digite seu @';return;}renderTikTokConnection({status:'connecting'});try{const r=await fetch('/api/tiktok/connect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username})});const data=await r.json();if(!r.ok)throw new Error(data.error||'Não foi possível conectar');renderTikTokConnection(data);}catch(err){renderTikTokConnection({connected:false});if(connectionLabel)connectionLabel.textContent=err.message||'Falha ao conectar';}});
+loadTikTokConnection();
