@@ -113,3 +113,33 @@ html.dashboard-preview body{display:flex;align-items:center;justify-content:cent
 html.dashboard-preview [data-overlay]{transform:scale(1.42);transform-origin:center center;max-width:calc(100% / 1.42)}
 html.dashboard-preview .daily-neon-card{transform:scale(.92);max-width:100%;width:100%}
 @media(max-width:520px){html.dashboard-preview [data-overlay]{transform:scale(1.15);max-width:calc(100% / 1.15)}}
+
+
+/* Full-resolution overlays for TikTok LIVE Studio */
+.league-pill{width:760px;max-width:none;min-width:760px;min-height:82px;padding:15px 22px;gap:14px;border-radius:17px}
+.league-pill .pill-live-dot{width:9px;height:9px;flex-basis:9px}
+.league-pill .pill-label{font-size:10px;letter-spacing:2px}
+.league-pill .pill-message{font-size:21px;line-height:1.2}
+.supporters-pill,.likes-pill{width:680px;max-width:none;min-width:680px;min-height:76px;padding:14px 20px;gap:13px;border-radius:16px}
+.supporters-pill .pill-live-dot,.likes-pill .pill-live-dot{width:9px;height:9px;flex-basis:9px}
+.supporters-pill .pill-label,.likes-pill .pill-label{font-size:10px;letter-spacing:2px}
+.supporters-pill .pill-message,.likes-pill .pill-message{font-size:20px;line-height:1.2}
+.diamond-frame{width:560px;min-width:560px;padding:28px 34px;border-radius:24px}
+.diamond-frame strong{font-size:76px;line-height:1.05}
+.diamond-frame small{font-size:13px;letter-spacing:2.5px}
+.diamond-frame .overlay-progress{height:13px;margin-top:22px}
+.diamond-frame .overlay-meta{font-size:14px;margin-top:13px}
+.diamond-frame .overlay-meta b{font-size:19px}
+.daily-neon-card{width:920px;max-width:920px;min-height:190px;padding:23px 30px;gap:26px}
+.daily-neon-heading{font-size:25px}
+.daily-neon-stats>strong{font-size:66px}
+.daily-neon-stats>b{font-size:52px}
+.daily-neon-percent{font-size:44px;min-width:125px}
+.daily-neon-track{height:18px}
+html.dashboard-preview,html.dashboard-preview body{width:100%;height:100%;min-height:100%;margin:0!important;padding:0!important;background:transparent!important;overflow:hidden!important}
+html.dashboard-preview body{display:flex;align-items:center;justify-content:center}
+html.dashboard-preview [data-overlay]{flex:0 0 auto;transform-origin:center center;max-width:none}
+html.dashboard-preview [data-overlay="league"]{transform:scale(.60)}
+html.dashboard-preview [data-overlay="diamonds"]{transform:scale(.72)}
+html.dashboard-preview [data-overlay="supporters"],html.dashboard-preview [data-overlay="likes"]{transform:scale(.66)}
+html.dashboard-preview [data-overlay="daily"]{transform:scale(.49)}
