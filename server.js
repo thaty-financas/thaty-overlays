@@ -48,7 +48,9 @@ function finishLiveSession() {
 
 function publish() {
   try { fs.mkdirSync(DATA_DIR, { recursive: true }); fs.writeFileSync(DATA_FILE, JSON.stringify(state)); } catch (error) { console.error("Could not persist overlay state:", error); }
-  const payload = `data: ${JSON.stringify(state)}\n\n`;
+  const payload = `data: ${JSON.stringify(state)}
+
+`;
   for (const res of clients) res.write(payload);
 }
 app.get("/api/state", (_req, res) => res.json(state));
@@ -62,7 +64,9 @@ app.post("/api/daily-goal", (req, res) => {
 });
 app.get("/api/events", (req, res) => {
   res.set({ "Content-Type": "text/event-stream", "Cache-Control": "no-cache", Connection: "keep-alive", "Access-Control-Allow-Origin": "*" });
-  res.write(`data: ${JSON.stringify(state)}\n\n`);
+  res.write(`data: ${JSON.stringify(state)}
+
+`);
   clients.add(res);
   req.on("close", () => clients.delete(res));
 });
@@ -117,7 +121,9 @@ app.post("/api/tiktok/ingest", (req, res) => {
     if (giftType === 1 && data.repeatEnd === false) return res.json({ ok: true, ignored: "gift streak in progress" });
     const diamonds = Math.max(0, Number(data.diamondCount) || 0) * Math.max(1, Number(data.repeatCount) || 1);
     if (diamonds) {
-      state.diamonds.total = Math.max(0, Number(state.diamonds.total) || 0) + diamonds;\n      state.liveDiamonds.total = Math.max(0, Number(state.liveDiamonds.total) || 0) + diamonds;\n      state.liveDiamonds.updatedAt = now;
+      state.diamonds.total = Math.max(0, Number(state.diamonds.total) || 0) + diamonds;
+      state.liveDiamonds.total = Math.max(0, Number(state.liveDiamonds.total) || 0) + diamonds;
+      state.liveDiamonds.updatedAt = now;
       state.dailyGoal.total = Math.max(0, Number(state.dailyGoal.total) || 0) + diamonds;
       const supporters = new Map((state.supporters.top || []).map(x => [x.name, Number(x.diamonds) || 0]));
       supporters.set(name, (supporters.get(name) || 0) + diamonds);
