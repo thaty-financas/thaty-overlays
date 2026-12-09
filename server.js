@@ -9,7 +9,8 @@ app.use(express.json({ limit: "256kb" }));
 app.use(express.static(path.join(__dirname, "public")));
 let state = {
   league: { division: "D2", diamondsToFragment: null, fragmentsRemaining: 2, diamondsToFirstPlace: null, rankRefreshAt: null, statusLabel: "RUMO À PRÓXIMA LIGA", updatedAt: Date.now() },
-  diamonds: { total: 3700000, goal: 5000000, updatedAt: Date.now() },\n  liveDiamonds: { total: 486, baseline: 486, updatedAt: Date.now() },
+  diamonds: { total: 3700000, goal: 5000000, updatedAt: Date.now() },
+  liveDiamonds: { total: 486, baseline: 486, updatedAt: Date.now() },
   supporters: { top: [], updatedAt: Date.now() },
   likes: { top: [], updatedAt: Date.now() },
   dailyGoal: { total: 0, target: 100000, updatedAt: Date.now() },
