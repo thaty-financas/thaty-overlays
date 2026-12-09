@@ -1,6 +1,7 @@
 const base=location.origin;
 document.querySelectorAll("[data-copy]").forEach(btn=>btn.addEventListener("click",async()=>{
- const url=base+btn.dataset.copy;
+ const rawUrl=base+btn.dataset.copy;
+ const url=rawUrl+(rawUrl.includes("?")?"&":"?")+"refresh="+Date.now();
  try{await navigator.clipboard.writeText(url);btn.textContent="Link copiado!"}catch{window.prompt("Copie o link:",url)}
  setTimeout(()=>btn.textContent="Copiar link",1800);
 }));
