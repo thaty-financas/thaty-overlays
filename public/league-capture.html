@@ -24,7 +24,7 @@ function parseLeague(text){
 function clockToIso(clock){if(!clock)return null;const [h,m,s]=clock.split(":").map(Number);const d=new Date();d.setHours(d.getHours()+h,d.getMinutes()+m,d.getSeconds()+s,0);return d.toISOString();}
 async function readFrame(){
  if(busy||!worker||!stream)return;busy=true;
- try{const result=await worker.recognize($("video"));const parsed=parseLeague(result.data.text);let changed=[];
+ try{const canvas=document.createElement("canvas");canvas.width=$("video").videoWidth;canvas.height=$("video").videoHeight;canvas.getContext("2d").drawImage($("video"),0,0);const result=await worker.recognize(canvas);const parsed=parseLeague(result.data.text);let changed=[];
  if(parsed.division){$("division").textContent=parsed.division;last.division=parsed.division;changed.push("divisão");}
  if(parsed.fragmentsRemaining!==null){$("fragments").textContent=parsed.fragmentsRemaining;last.fragmentsRemaining=parsed.fragmentsRemaining;changed.push("fragmentos");}
  if(parsed.diamondsToFirstPlace!==null){$("first").textContent=parsed.diamondsToFirstPlace.toLocaleString("pt-BR");last.diamondsToFirstPlace=parsed.diamondsToFirstPlace;changed.push("diamantes para 1º");}
