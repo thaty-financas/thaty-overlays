@@ -108,6 +108,19 @@ app.post("/api/tiktok/event", (req, res) => {
   publish();
   res.json({ ok: true, state });
 });
+app.post("/api/league/ocr", (req, res) => {
+  const origin = req.get("origin") || "";
+  if (origin !== "https://thaty-overlays-production.up.railway.app") return res.status(403).json({ error: "Origin not allowed" });
+  const body = req.body || {};
+  const allowedDivisions = /^(D[1-5]|C[1-5]|B[1-5]|A[1-5])$/i;
+  if (body.division && allowedDivisions.test(String(body.division))) state.league.division = String(body.division).toUpperCase();
+  if (Number.isInteger(Number(body.fragmentsRemaining)) && body.fragmentsRemaining !== null && Number(body.fragmentsRemaining) >= 0 && Number(body.fragmentsRemaining) <= 10) state.league.fragmentsRemaining = Number(body.fragmentsRemaining);
+  if (Number.isFinite(Number(body.diamondsToFirstPlace)) && body.diamondsToFirstPlace !== null && Number(body.diamondsToFirstPlace) >= 0) state.league.diamondsToFirstPlace = Math.round(Number(body.diamondsToFirstPlace));
+  if (body.rankRefreshAt && Number.isFinite(Date.parse(body.rankRefreshAt))) state.league.rankRefreshAt = new Date(body.rankRefreshAt).toISOString();
+  state.league.updatedAt = Date.now();
+  publish();
+  res.json({ ok: true, league: state.league });
+});
 app.post("/api/tiktok/ingest", (req, res) => {
   const origin = req.get("origin") || "";
   if (origin !== "https://thaty-overlays-production.up.railway.app") return res.status(403).json({ error: "Origin not allowed" });
