@@ -27,7 +27,7 @@ function applyState(s){
  setText("#live-diamonds",Number(s.liveDiamonds?.total??486).toLocaleString("pt-BR"));setText("#live-tracking-status",stats.currentSessionStartedAt?"LIVE conectada: tempo sendo contabilizado.":"Conecte sua LIVE pelo painel para registrar automaticamente os dias e as horas.");
 
  const l=s.league||{};
- setText("#preview-division",l.division||"D2");setText("#home-division",l.division||"D2");setText("#home-fragments",(l.fragmentsRemaining==null?"—":l.fragmentsRemaining)+" fragmentos para subir");
+ setText("#preview-division","D2");setText("#home-division","D2");setText("#home-fragments","");
  setText("#preview-diamonds-left",l.diamondsToFragment==null?"—":Number(l.diamondsToFragment).toLocaleString("pt-BR"));
  setText("#preview-fragments",l.fragmentsRemaining==null?"—":l.fragmentsRemaining);
 }
