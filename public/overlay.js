@@ -9,14 +9,8 @@ function render(s){
 let currentState=null;
 const demoState={league:{division:'D2',diamondsToFragment:12500,fragmentsRemaining:2,rankRefreshAt:new Date(Date.now()+3600000).toISOString(),statusLabel:'RUMO À PRÓXIMA LIGA'},diamonds:{total:3700000,goal:5000000},dailyGoal:{total:3250,target:5000},supporters:{top:[{rank:1,name:'Maria Silva'},{rank:2,name:'João Pedro'},{rank:3,name:'Ana Clara'}]},likes:{top:[{rank:1,name:'Maria Silva',likes:12500},{rank:2,name:'João Pedro',likes:8700},{rank:3,name:'Ana Clara',likes:6200}]}};
 function getMessages(){
- const l=currentState?.league||{},division=l.division||"—",fragments=l.fragmentsRemaining==null?null:Number(l.fragmentsRemaining),toFirst=l.diamondsToFirstPlace==null?null:Number(l.diamondsToFirstPlace),ranking=l.ranking??null,target=l.rankRefreshAt?new Date(l.rankRefreshAt).getTime():NaN,remaining=Number.isFinite(target)?Math.max(0,target-Date.now()):null;
- const time=remaining===null?null:[Math.floor(remaining/3600000),Math.floor(remaining%3600000/60000),Math.floor(remaining%60000/1000)].map(v=>String(v).padStart(2,"0")).join(":");
- return [
-  {label:"MINHA LIGA",message:"Você está na Liga "+division},
-  {label:"PRÓXIMO NÍVEL",message:fragments===null?"Aguardando dados dos fragmentos":fragments+" fragmento"+(fragments===1?"":"s")+" para chegar à próxima liga"},
-  {label:"RUMO AO 1º LUGAR",message:toFirst===null?"Aguardando dados do ranking":"Mais "+fmt(toFirst)+" diamantes para alcançar o 1º lugar"},
-  {label:"ATUALIZAÇÃO DO RANKING",message:time===null?"Aguardando horário do ranking":"Atualiza em "+time}
- ];
+ const division="D2";
+ return [{label:"MINHA LIGA",message:"Você está na Liga "+division}];
 }
 let messageIndex=0,activeLeagueIndex=-1,supporterIndex=0;
 function rotate(content,label,message,item){
