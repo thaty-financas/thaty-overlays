@@ -19,8 +19,9 @@ function parseLeague(text){
  const firstLine=t.match(/(?:Mais|Faltam)\s*([\d.,\s]+?)\s*Diamantes?\s*para\s*alcan[cç]ar\s*o?\s*1\s*[ºo°]?\s*Lugar/i);
  const firstLoose=t.match(/(?:Mais|Faltam)\s*([\d.,]{3,})\s*Diamantes?/i);
  const clock=t.match(/(?:Atualiza|Pr[oó]xima atualiza[cç][aã]o)\s*(?:em|:)\s*(\d{1,2}:\d{2}:\d{2})/i);
- const me=t.search(/THATY|TOMAZ/i),near=me>=0?t.slice(Math.max(0,me-65),me+130):"";
- const rankMatch=near.match(/(?:^|\s)(99\+|\d{1,3})(?=\s|$)/)||t.match(/(?:classifica[cç][aã]o|posi[cç][aã]o|ranking)\s*[:#-]?\s*(99\+|\d{1,3})/i);
+ const lines=text.split(/\\r?\\n/).map(line=>line.replace(/\\s+/g," ").trim()).filter(Boolean);
+ const ownLine=lines.find(line=>/THATY|TOMAZ/i.test(line));
+ const rankMatch=ownLine?ownLine.match(/^\\s*(99\\+|\\d{1,3})\\b/i):null;
  const ranking=rankMatch?rankMatch[1]:null;
  const num=v=>v?Number(v.replace(/[^0-9]/g,"")):null;
  return {division:div?(div[1]||div[2]).toUpperCase():null,fragmentsRemaining:frag?Number(frag[1]):null,diamondsToFirstPlace:(firstLine||firstLoose)?num((firstLine||firstLoose)[1]):null,clock:clock?clock[1]:null,ranking,raw:text};
