@@ -54,7 +54,7 @@ async function readFrame(){
  }catch(e){status("Captura ativa, mas houve um erro na leitura: "+e.message);}finally{busy=false;}
 }
 $("start").onclick=async()=>{
- try{stream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:5},audio:false});$("video").srcObject=stream;$("video").hidden=false;await $("video").play();$("start").disabled=true;$("stop").disabled=false;status("Compartilhamento iniciado. Preparando leitor de texto…");worker=await Tesseract.createWorker("eng");await worker.setParameters({tessedit_pageseg_mode:Tesseract.PSM.SPARSE_TEXT});status("Captura ativa. Deixe a Creator League aberta na janela compartilhada.");readFrame();timer=setInterval(readFrame,7000);stream.getVideoTracks()[0].addEventListener("ended",stopCapture);
+ try{stream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:5},audio:false});$("video").srcObject=stream;$("video").hidden=false;await $("video").play();$("start").disabled=true;$("stop").disabled=false;status("Compartilhamento iniciado. Preparando leitor de texto…");worker=await Tesseract.createWorker("eng");await worker.setParameters({tessedit_pageseg_mode:Tesseract.PSM.SPARSE_TEXT});status("Captura ativa. Deixe a Creator League aberta na janela compartilhada.");readFrame();timer=setInterval(readFrame,2500);stream.getVideoTracks()[0].addEventListener("ended",stopCapture);
  }catch(e){status("Não foi possível iniciar: "+e.message);stopCapture();}
 };
 function stopCapture(){if(timer)clearInterval(timer);timer=null;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(worker){worker.terminate();worker=null;}$("video").srcObject=null;$("video").hidden=true;$("start").disabled=false;$("stop").disabled=true;status("Captura parada.");}
