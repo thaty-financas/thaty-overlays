@@ -225,3 +225,5 @@ body.preview-open{overflow:hidden}
 .live-overlay-frame iframe{display:block;width:100%;height:100%;border:0;background:transparent!important;color-scheme:dark}
 .daily-card .live-overlay-frame{height:210px}
 @media(max-width:700px){.live-overlay-frame,.daily-card .live-overlay-frame{height:190px}}
+
+.livefest-preview{background:transparent!important}.livefest-preview iframe{background:transparent!important;color-scheme:dark}
