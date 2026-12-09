@@ -14,7 +14,6 @@ function getMessages(){
  return [
   {label:"MINHA LIGA",message:"Você está na Liga "+division},
   {label:"PRÓXIMO NÍVEL",message:fragments===null?"Aguardando dados dos fragmentos":fragments+" fragmento"+(fragments===1?"":"s")+" para chegar à próxima liga"},
-  {label:"MINHA CLASSIFICAÇÃO",message:ranking===null?"Aguardando classificação":ranking==="99+"?"Posição atual: 99+":"Você está em "+ranking+"º lugar"},
   {label:"RUMO AO 1º LUGAR",message:toFirst===null?"Aguardando dados do ranking":"Mais "+fmt(toFirst)+" diamantes para alcançar o 1º lugar"},
   {label:"ATUALIZAÇÃO DO RANKING",message:time===null?"Aguardando horário do ranking":"Atualiza em "+time}
  ];
