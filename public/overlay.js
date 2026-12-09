@@ -9,9 +9,14 @@ function render(s){
 let currentState=null;
 const demoState={league:{division:'D2',diamondsToFragment:12500,fragmentsRemaining:2,rankRefreshAt:new Date(Date.now()+3600000).toISOString(),statusLabel:'RUMO À PRÓXIMA LIGA'},diamonds:{total:3700000,goal:5000000},dailyGoal:{total:3250,target:5000},supporters:{top:[{rank:1,name:'Maria Silva'},{rank:2,name:'João Pedro'},{rank:3,name:'Ana Clara'}]},likes:{top:[{rank:1,name:'Maria Silva',likes:12500},{rank:2,name:'João Pedro',likes:8700},{rank:3,name:'Ana Clara',likes:6200}]}};
 function getMessages(){
- const l=currentState?.league||{},division=l.division||"D2",diamonds=l.diamondsToFragment==null?null:Number(l.diamondsToFragment),target=l.rankRefreshAt?new Date(l.rankRefreshAt).getTime():NaN,remaining=Number.isFinite(target)?Math.max(0,target-Date.now()):null;
+ const l=currentState?.league||{},division=l.division||"—",fragments=l.fragmentsRemaining==null?null:Number(l.fragmentsRemaining),toFirst=l.diamondsToFirstPlace==null?null:Number(l.diamondsToFirstPlace),target=l.rankRefreshAt?new Date(l.rankRefreshAt).getTime():NaN,remaining=Number.isFinite(target)?Math.max(0,target-Date.now()):null;
  const time=remaining===null?null:[Math.floor(remaining/3600000),Math.floor(remaining%3600000/60000),Math.floor(remaining%60000/1000)].map(v=>String(v).padStart(2,"0")).join(":");
- return [{label:"MINHA LIGA",message:"Estou na Liga "+division},{label:"PRÓXIMO FRAGMENTO",message:diamonds===null?"Aguardando dados da Liga":"Faltam "+fmt(diamonds)+" diamantes para ganhar 1 fragmento!"},{label:"ATUALIZAÇÃO DO RANKING",message:time===null?"Horário de atualização não informado":"Nova atualização em "+time}];
+ return [
+  {label:"MINHA LIGA",message:"Você está na Liga "+division},
+  {label:"PRÓXIMO NÍVEL",message:fragments===null?"Aguardando dados dos fragmentos":fragments+" fragmento"+(fragments===1?"":"s")+" para chegar à próxima liga"},
+  {label:"RUMO AO 1º LUGAR",message:toFirst===null?"Aguardando dados do ranking":"Mais "+fmt(toFirst)+" diamantes para alcançar o 1º lugar"},
+  {label:"ATUALIZAÇÃO DO RANKING",message:time===null?"Aguardando horário do ranking":"Atualiza em "+time}
+ ];
 }
 let messageIndex=0,activeLeagueIndex=-1,supporterIndex=0;
 function rotate(content,label,message,item){
@@ -20,7 +25,7 @@ function rotate(content,label,message,item){
  setTimeout(()=>{label.textContent=item.label;message.textContent=item.message;content.classList.remove("is-changing")},550);
 }
 function showLeagueMessage(){const content=document.getElementById("pill-content"),label=document.getElementById("pill-label"),message=document.getElementById("pill-message");if(!content||!label||!message)return;const items=getMessages();activeLeagueIndex=messageIndex%items.length;const item=items[activeLeagueIndex];rotate(content,label,message,item);messageIndex=(messageIndex+1)%items.length;}
-function updateVisibleCountdown(){if(kind!=="league"||activeLeagueIndex!==2)return;const message=document.getElementById("pill-message");if(!message)return;const l=currentState?.league||{},target=l.rankRefreshAt?new Date(l.rankRefreshAt).getTime():NaN;if(Number.isFinite(target)){const ms=Math.max(0,target-Date.now()),time=[Math.floor(ms/3600000),Math.floor(ms%3600000/60000),Math.floor(ms%60000/1000)].map(v=>String(v).padStart(2,"0")).join(":");message.textContent="Nova atualização em "+time;}}
+function updateVisibleCountdown(){if(kind!=="league"||activeLeagueIndex!==3)return;const message=document.getElementById("pill-message");if(!message)return;const l=currentState?.league||{},target=l.rankRefreshAt?new Date(l.rankRefreshAt).getTime():NaN;if(Number.isFinite(target)){const ms=Math.max(0,target-Date.now()),time=[Math.floor(ms/3600000),Math.floor(ms%3600000/60000),Math.floor(ms%60000/1000)].map(v=>String(v).padStart(2,"0")).join(":");message.textContent="Atualiza em "+time;}}
 function getSupporterMessages(){const top=currentState?.supporters?.top||[];const items=[1,2,3].map(rank=>{const supporter=top.find(item=>Number(item.rank)===rank)||top[rank-1];return{label:"🏆 TOP 3 APOIADORES",message:supporter?.name?"TOP "+rank+" · "+supporter.name:"TOP "+rank+" · Aguardando apoiador"};});items.push({label:"💜 NOSSA GRATIDÃO",message:"Muito obrigada por todo carinho!"});return items;}
 function showSupporterMessage(){const content=document.getElementById("supporters-content"),label=document.getElementById("supporters-label"),message=document.getElementById("supporters-message");if(!content||!label||!message)return;const items=getSupporterMessages(),item=items[supporterIndex%items.length];rotate(content,label,message,item);supporterIndex=(supporterIndex+1)%items.length;}
 
