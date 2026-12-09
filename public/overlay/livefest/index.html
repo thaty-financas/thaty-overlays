@@ -10,7 +10,7 @@
 .points{min-width:54px;padding:5px 6px;border:1px solid #f6d28a;border-radius:999px;background:linear-gradient(180deg,#22202a,#080912);box-shadow:0 2px 8px #0008,inset 0 1px 0 #ffffff2a;text-align:center;font-size:12px;line-height:1;font-weight:900;white-space:nowrap;text-shadow:0 1px 8px #fff5}
 .gift.active .points{border-color:#fff0b8;box-shadow:0 0 13px #ffcb7c66}
 @keyframes glow{0%,100%{opacity:.45}50%{opacity:1}}.gift.active:after{content:"";position:absolute;top:3px;right:5px;width:5px;height:5px;border-radius:50%;background:#fff1b8;box-shadow:0 0 10px #fff;animation:glow 1.3s infinite}
-body.preview .stage{transform:scale(.82);transform-origin:top left}
+body.preview .stage{width:100vw;max-width:100vw;transform:none;transform-origin:center;padding:12px 8px;gap:clamp(3px,1.2vw,9px);justify-content:center}.gift{flex:0 0 68px}body.preview .gift{flex-basis:clamp(54px,13vw,68px)}body.preview .art{width:clamp(46px,11vw,58px);height:clamp(46px,11vw,58px);background-size:500% 100%}body.preview .gift:nth-child(2) .art{background-position:25% 0}body.preview .gift:nth-child(3) .art{background-position:50% 0}body.preview .gift:nth-child(4) .art{background-position:75% 0}body.preview .gift:nth-child(5) .art{background-position:100% 0}
 </style></head><body><main class="stage" aria-label="Presentes Live Fest">
 <div class="gift active"><div class="art"></div><div class="points">1 ponto</div></div>
 <div class="gift"><div class="art"></div><div class="points">99 pts</div></div>
