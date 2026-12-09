@@ -24,7 +24,7 @@ function applyState(s){
  setText("#live-month-label",new Intl.DateTimeFormat("pt-BR",{month:"long",year:"numeric",timeZone:"America/Sao_Paulo"}).format(new Date()).toUpperCase());
  setText("#live-days-note",dayPct+"% da meta mensal");setText("#live-hours-note",hourPct+"% da meta mensal");
  const df=document.querySelector("#live-days-fill"),hf=document.querySelector("#live-hours-fill");if(df)df.style.width=dayPct+"%";if(hf)hf.style.width=hourPct+"%";
- setText("#live-diamonds",total.toLocaleString("pt-BR"));setText("#live-tracking-status",stats.currentSessionStartedAt?"LIVE conectada: tempo sendo contabilizado.":"Conecte sua LIVE pelo painel para registrar automaticamente os dias e as horas.");
+ setText("#live-diamonds",Number(s.liveDiamonds?.total??486).toLocaleString("pt-BR"));setText("#live-tracking-status",stats.currentSessionStartedAt?"LIVE conectada: tempo sendo contabilizado.":"Conecte sua LIVE pelo painel para registrar automaticamente os dias e as horas.");
 
  const l=s.league||{};
  setText("#preview-division",l.division||"D2");setText("#home-division",l.division||"D2");setText("#home-fragments",(l.fragmentsRemaining==null?"—":l.fragmentsRemaining)+" fragmentos para subir");
