@@ -1,36 +1,15 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Thaty Overlays · Live Fest</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thaty Overlays · Live Fest</title>
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent!important;color:#fff;font-family:Inter,Arial,sans-serif}
-.stage{width:250px;height:520px;overflow:hidden;position:relative;padding:12px 10px;mask-image:linear-gradient(180deg,transparent 0%,#000 7%,#000 93%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 7%,#000 93%,transparent 100%)}
-.stage:before{content:"";position:absolute;inset:10px 3px;border-radius:24px;background:radial-gradient(ellipse at 50% 45%,rgba(0,112,255,.19),transparent 68%);pointer-events:none}
-.track{position:relative;display:flex;flex-direction:column;gap:14px;animation:rise 18s linear infinite;will-change:transform}
-.tile{height:82px;flex:0 0 82px;width:100%;display:grid;grid-template-columns:62px 1fr;align-items:center;gap:12px;padding:8px 16px;border-radius:21px;position:relative;background:linear-gradient(110deg,rgba(9,26,66,.97),rgba(18,18,57,.96) 58%,rgba(25,12,54,.97));border:1.5px solid transparent;background-clip:padding-box;box-shadow:0 0 13px rgba(0,175,255,.22),inset 0 0 18px rgba(37,104,255,.13)}
-.tile:before{content:"";position:absolute;inset:-1.5px;border-radius:22px;padding:1.5px;background:linear-gradient(115deg,#00eaff,#4e6dff 45%,#f13cff 78%,#00eaff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-.art{width:58px;height:58px;display:grid;place-items:center;font-size:39px;filter:drop-shadow(0 0 8px rgba(0,210,255,.6))}
-.info{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
-.kind{font-size:9px;letter-spacing:1.8px;color:#a8c5ff;text-transform:uppercase;margin-bottom:5px}
-.value{font-weight:800;font-size:25px;letter-spacing:.2px;text-shadow:0 0 10px rgba(0,193,255,.38);white-space:nowrap}
-.diamond{font-size:18px;margin-right:5px}
-.tile:nth-child(5n+1) .art{color:#fff}.tile:nth-child(5n+2) .art{filter:drop-shadow(0 0 8px #ff3bbf)}.tile:nth-child(5n+3) .art{filter:drop-shadow(0 0 8px #00d9ff)}.tile:nth-child(5n+4) .art{filter:drop-shadow(0 0 8px #a855ff)}.tile:nth-child(5n+5) .art{filter:drop-shadow(0 0 8px #00d9ff)}
-@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-480px)}}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent!important}
+.stage{width:190px;height:430px;overflow:hidden;position:relative;padding:7px 10px;mask-image:linear-gradient(180deg,transparent 0%,#000 7%,#000 93%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 7%,#000 93%,transparent 100%)}
+.track{display:flex;flex-direction:column;gap:12px;animation:rise 16s linear infinite;will-change:transform}
+.group{display:flex;flex-direction:column;gap:12px;flex:0 0 auto}
+.gift{width:170px;height:120px;flex:0 0 120px;background-image:url('/assets/livefest-originals.webp');background-repeat:no-repeat;background-size:170px 600px;filter:drop-shadow(0 2px 8px rgba(0,210,255,.22))}
+.g1{background-position:0 0}.g2{background-position:0 -120px}.g3{background-position:0 -240px}.g4{background-position:0 -360px}.g5{background-position:0 -480px}
+@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-648px)}}
 @media(prefers-reduced-motion:reduce){.track{animation:none}}
-</style></head>
-<body>
-<main class="stage" aria-label="Presentes Live Fest em animação vertical">
-<div class="track">
-<div class="tile"><div class="art">🎵</div><div class="info"><div><div class="kind">Live Fest</div><div class="value"><span class="diamond">💎</span>1</div></div></div></div>
-<div class="tile"><div class="art">🕶️</div><div class="info"><div><div class="kind">Live Fest</div><div class="value"><span class="diamond">💎</span>99</div></div></div></div>
-<div class="tile"><div class="art">🔴</div><div class="info"><div><div class="kind">Live Fest</div><div class="value"><span class="diamond">💎</span>299</div></div></div></div>
-<div class="tile"><div class="art">🌀</div><div class="info"><div><div class="kind">Live Fest</div><div class="value"><span class="diamond">💎</span>2.999</div></div></div></div>
-<div class="tile"><div class="art">🦁</div><div class="info"><div><div class="kind">Live Fest</div><div class="value"><span class="diamond">💎</span>9.999</div></div></div></div>
-<div class="tile"><div class="art">🎵</div><div class="info"><div><div class="kind">Live Fest</div><div class="value"><span class="diamond">💎</span>1</div></div></div></div>
-<div class="tile"><div class="art">🕶️</div><div class="info"><div><div class="kind">Live Fest</div><div class="value"><span class="diamond">💎</span>99</div></div></div></div>
-<div class="tile"><div class="art">🔴</div><div class="info"><div><div class="kind">Live Fest</div><div class="value"><span class="diamond">💎</span>299</div></div></div></div>
-<div class="tile"><div class="art">🌀</div><div class="info"><div><div class="kind">Live Fest</div><div class="value"><span class="diamond">💎</span>2.999</div></div></div></div>
-<div class="tile"><div class="art">🦁</div><div class="info"><div><div class="kind">Live Fest</div><div class="value"><span class="diamond">💎</span>9.999</div></div></div></div>
+</style></head><body><main class="stage" aria-label="Cinco presentes oficiais Live Fest em coluna vertical"><div class="track">
+<div class="group"><div class="gift g1"></div><div class="gift g2"></div><div class="gift g3"></div><div class="gift g4"></div><div class="gift g5"></div></div>
+<div class="group" aria-hidden="true"><div class="gift g1"></div><div class="gift g2"></div><div class="gift g3"></div><div class="gift g4"></div><div class="gift g5"></div></div>
 </div></main></body></html>
