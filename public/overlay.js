@@ -10,7 +10,7 @@ let currentState=null;
 const demoState={league:{division:'D2',diamondsToFragment:12500,fragmentsRemaining:2,rankRefreshAt:new Date(Date.now()+3600000).toISOString(),statusLabel:'RUMO À PRÓXIMA LIGA'},diamonds:{total:3700000,goal:5000000},dailyGoal:{total:3250,target:5000},supporters:{top:[{rank:1,name:'Maria Silva'},{rank:2,name:'João Pedro'},{rank:3,name:'Ana Clara'}]},likes:{top:[{rank:1,name:'Maria Silva',likes:12500},{rank:2,name:'João Pedro',likes:8700},{rank:3,name:'Ana Clara',likes:6200}]}};
 function getMessages(){
  const division="D2";
- return [{label:"MINHA LIGA",message:"Você está na Liga "+division}];
+ return [{label:"MINHA LIGA",message:"Você está na Liga "+division+" · faltam 2 fragmentos para a Liga D1"}];
 }
 let messageIndex=0,activeLeagueIndex=-1,supporterIndex=0;
 function rotate(content,label,message,item){
