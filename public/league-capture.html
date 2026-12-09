@@ -14,12 +14,12 @@ const $=id=>document.getElementById(id);let stream=null,worker=null,timer=null,b
 function status(s){$("status").textContent=s}
 function parseLeague(text){
  const t=text.replace(/\s+/g," ").replace(/O(?=\d)/g,"0");
- const div=t.match(/\b([A-D][1-5])\b/i);
+ const div=t.match(/Liga\s*([A-D][1-5])\b/i)||t.match(/\b([A-D][1-5])\s*(?:fragmentos?|$)/i);
  const frag=t.match(/(\d+)\s+fragmentos?\s+para\s+(?:chegar\s+)?(?:a\s+)?([A-D][1-5])/i)||t.match(/(\d+)\s+fragmentos?/i);
  const first=t.match(/(?:Mais|Faltam)\s*([\d.\s,]+)\s*Diamantes?\s*para\s*alcan[cç]ar\s*o?\s*1[ºo]\s*Lugar/i);
  const clock=t.match(/(?:Atualiza|Pr[oó]xima atualiza[cç][aã]o)\s*(?:em|:)\s*(\d{1,2}:\d{2}:\d{2})/i);
  const num=v=>v?Number(v.replace(/[^0-9]/g,"")):null;
- return {division:div?div[1].toUpperCase():null,fragmentsRemaining:frag?Number(frag[1]):null,diamondsToFirstPlace:first?num(first[1]):null,clock:clock?clock[1]:null,raw:text};
+ return {division:div?(div[1]||div[2]).toUpperCase():null,fragmentsRemaining:frag?Number(frag[1]):null,diamondsToFirstPlace:first?num(first[1]):null,clock:clock?clock[1]:null,raw:text};
 }
 function clockToIso(clock){if(!clock)return null;const [h,m,s]=clock.split(":").map(Number);const d=new Date();d.setHours(d.getHours()+h,d.getMinutes()+m,d.getSeconds()+s,0);return d.toISOString();}
 async function readFrame(){
