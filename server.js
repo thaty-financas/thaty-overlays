@@ -117,6 +117,7 @@ app.post("/api/league/ocr", (req, res) => {
   if (Number.isInteger(Number(body.fragmentsRemaining)) && body.fragmentsRemaining !== null && Number(body.fragmentsRemaining) >= 0 && Number(body.fragmentsRemaining) <= 10) state.league.fragmentsRemaining = Number(body.fragmentsRemaining);
   if (Number.isFinite(Number(body.diamondsToFirstPlace)) && body.diamondsToFirstPlace !== null && Number(body.diamondsToFirstPlace) >= 0) state.league.diamondsToFirstPlace = Math.round(Number(body.diamondsToFirstPlace));
   if (body.rankRefreshAt && Number.isFinite(Date.parse(body.rankRefreshAt))) state.league.rankRefreshAt = new Date(body.rankRefreshAt).toISOString();
+  if (typeof body.ranking === "string" && /^(99\\+|\\d{1,3})$/.test(body.ranking)) state.league.ranking = body.ranking;
   state.league.updatedAt = Date.now();
   publish();
   res.json({ ok: true, league: state.league });
