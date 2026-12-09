@@ -231,3 +231,68 @@ html:not(.dashboard-preview) .diamond-frame .overlay-meta{
   line-height:1.2!important;
 }
 html:not(.dashboard-preview) .diamond-frame .overlay-meta b{font-size:13px!important}
+
+
+/* Meta diária: banner horizontal compacto para LIVE Studio */
+html:not(.dashboard-preview) .daily-neon-card{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  gap:12px!important;
+  width:480px!important;
+  max-width:calc(100vw - 12px)!important;
+  min-height:76px!important;
+  padding:9px 14px!important;
+  border-width:1px!important;
+  border-radius:13px!important;
+  box-shadow:0 0 12px rgba(177,70,255,.32),0 5px 18px rgba(0,0,0,.28)!important;
+}
+html:not(.dashboard-preview) .daily-neon-icon{
+  flex:0 0 54px!important;
+  width:54px!important;
+  height:54px!important;
+  align-items:flex-end!important;
+}
+html:not(.dashboard-preview) .daily-crown{
+  width:34px!important;
+  height:20px!important;
+  left:10px!important;
+  top:0!important;
+}
+html:not(.dashboard-preview) .daily-diamond{
+  width:52px!important;
+  height:45px!important;
+}
+html:not(.dashboard-preview) .daily-neon-content{
+  flex:1 1 auto!important;
+  min-width:0!important;
+  gap:5px!important;
+}
+html:not(.dashboard-preview) .daily-neon-heading{
+  font-size:9px!important;
+  letter-spacing:1.1px!important;
+  text-align:left!important;
+}
+html:not(.dashboard-preview) .daily-neon-stats{gap:6px!important}
+html:not(.dashboard-preview) .daily-neon-stats>strong{font-size:24px!important;letter-spacing:-.7px!important}
+html:not(.dashboard-preview) .daily-neon-separator{font-size:19px!important}
+html:not(.dashboard-preview) .daily-neon-stats>b{font-size:19px!important;letter-spacing:-.4px!important}
+html:not(.dashboard-preview) .daily-neon-percent{
+  min-width:44px!important;
+  margin-left:auto!important;
+  padding:3px 6px!important;
+  border-width:1px!important;
+  border-radius:8px!important;
+  font-size:14px!important;
+}
+html:not(.dashboard-preview) .daily-neon-track{height:5px!important;border-width:1px!important}
+html.dashboard-preview [data-overlay="daily"]{transform:translate(-50%,-50%) scale(.96)!important}
+@media(max-width:380px){
+ html:not(.dashboard-preview) .daily-neon-card{gap:7px!important;padding:7px 9px!important}
+ html:not(.dashboard-preview) .daily-neon-icon{flex-basis:43px!important;width:43px!important;height:46px!important}
+ html:not(.dashboard-preview) .daily-diamond{width:42px!important;height:40px!important}
+ html:not(.dashboard-preview) .daily-crown{width:29px!important;left:7px!important}
+ html:not(.dashboard-preview) .daily-neon-stats>strong{font-size:20px!important}
+ html:not(.dashboard-preview) .daily-neon-stats>b{font-size:16px!important}
+ html:not(.dashboard-preview) .daily-neon-percent{min-width:38px!important;font-size:12px!important}
+}
