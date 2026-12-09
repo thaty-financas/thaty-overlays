@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Captura automática da Liga | Thaty Backstage</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10111b;color:#f7f4ff;font:15px system-ui,Segoe UI,sans-serif;padding:24px}.wrap{max-width:760px;margin:auto}.panel{background:#1b1b2b;border:1px solid #37334c;border-radius:18px;padding:22px;margin:16px 0}h1{font-size:25px;margin:0 0 8px}.muted{color:#b8b3c8;line-height:1.5}.btn{border:0;border-radius:10px;padding:13px 18px;font-weight:700;cursor:pointer;background:#a855f7;color:white}.btn.secondary{background:#37334c}.btn:disabled{opacity:.5;cursor:wait}.status{padding:12px;border-radius:10px;background:#26243a;margin-top:14px;white-space:pre-wrap}.preview{width:100%;max-height:420px;object-fit:contain;background:#08080d;border-radius:12px;margin-top:14px}.data{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.data div{background:#242338;padding:12px;border-radius:10px}.data b{display:block;font-size:21px;color:#e4c7ff}.data small{color:#aaa4bd}.actions{display:flex;gap:10px;flex-wrap:wrap}.note{font-size:13px;color:#aaa4bd}
+</style></head><body><main class="wrap">
+<h1>Captura automática da Creator League 💜</h1><p class="muted">Compartilhe a janela do TikTok que mostra a tela “Creator League”. O navegador fará a leitura do texto periodicamente e atualizará o overlay. A captura só começa com sua autorização e pode ser interrompida a qualquer momento.</p>
+<section class="panel"><div class="actions"><button id="start" class="btn">Capturar minha Liga</button><button id="stop" class="btn secondary" disabled>Parar captura</button></div><div id="status" class="status">Aguardando você iniciar o compartilhamento.</div><video id="video" class="preview" autoplay muted playsinline hidden></video></section>
+<section class="panel"><h3>Últimos dados reconhecidos</h3><div class="data"><div><small>Divisão</small><b id="division">—</b></div><div><small>Fragmentos para próxima liga</small><b id="fragments">—</b></div><div><small>Diamantes para o 1º lugar</small><b id="first">—</b></div><div><small>Próxima atualização</small><b id="countdown">—</b></div></div><p class="note" id="readAt">Nenhuma leitura realizada ainda.</p></section>
+<p class="note">Dica: deixe a tela Creator League aberta e legível na janela compartilhada. Se o reconhecimento falhar, aproxime a janela ou maximize-a. O TikTok LIVE Studio continua transmitindo normalmente; não feche sua live.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);let stream=null,worker=null,timer=null,busy=false,last={};
+function status(s){$("status").textContent=s}
+function parseLeague(text){
+ const t=text.replace(/\\s+/g," ").replace(/O(?=\\d)/g,"0");
+ const div=t.match(/\\b([A-D][1-5])\\b/i);
+ const frag=t.match(/(\\d+)\\s+fragmentos?\\s+para\\s+(?:chegar\\s+)?(?:a\\s+)?([A-D][1-5])/i)||t.match(/(\\d+)\\s+fragmentos?/i);
+ const first=t.match(/(?:Mais|Faltam)\\s*([\\d.\\s,]+)\\s*Diamantes?\\s*para\\s*alcan[cç]ar\\s*o?\\s*1[ºo]\\s*Lugar/i);
+ const clock=t.match(/(?:Atualiza|Pr[oó]xima atualiza[cç][aã]o)\\s*(?:em|:)\\s*(\\d{1,2}:\\d{2}:\\d{2})/i);
+ const num=v=>v?Number(v.replace(/[^0-9]/g,"")):null;
+ return {division:div?div[1].toUpperCase():null,fragmentsRemaining:frag?Number(frag[1]):null,diamondsToFirstPlace:first?num(first[1]):null,clock:clock?clock[1]:null,raw:text};
+}
+function clockToIso(clock){if(!clock)return null;const [h,m,s]=clock.split(":").map(Number);const d=new Date();d.setHours(d.getHours()+h,d.getMinutes()+m,d.getSeconds()+s,0);return d.toISOString();}
+async function readFrame(){
+ if(busy||!worker||!stream)return;busy=true;
+ try{const result=await worker.recognize($("video"));const parsed=parseLeague(result.data.text);let changed=[];
+ if(parsed.division){$("division").textContent=parsed.division;last.division=parsed.division;changed.push("divisão");}
+ if(parsed.fragmentsRemaining!==null){$("fragments").textContent=parsed.fragmentsRemaining;last.fragmentsRemaining=parsed.fragmentsRemaining;changed.push("fragmentos");}
+ if(parsed.diamondsToFirstPlace!==null){$("first").textContent=parsed.diamondsToFirstPlace.toLocaleString("pt-BR");last.diamondsToFirstPlace=parsed.diamondsToFirstPlace;changed.push("diamantes para 1º");}
+ if(parsed.clock){$("countdown").textContent=parsed.clock;last.rankRefreshAt=clockToIso(parsed.clock);changed.push("contagem");}
+ if(changed.length){const payload={type:"league",...last};const r=await fetch("/api/league/ocr",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});if(!r.ok)throw new Error("O servidor não aceitou a leitura.");$("readAt").textContent="Última leitura: "+new Date().toLocaleTimeString("pt-BR")+" • Atualizado: "+changed.join(", ");status("Leitura reconhecida e enviada ao overlay.");}
+ else status("Captura ativa. Não consegui reconhecer os campos nesta leitura; mantenha a tela Creator League visível e legível.");
+ }catch(e){status("Captura ativa, mas houve um erro na leitura: "+e.message);}finally{busy=false;}
+}
+$("start").onclick=async()=>{
+ try{stream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:5},audio:false});$("video").srcObject=stream;$("video").hidden=false;await $("video").play();$("start").disabled=true;$("stop").disabled=false;status("Compartilhamento iniciado. Preparando leitor de texto…");worker=await Tesseract.createWorker("eng");await worker.setParameters({tessedit_pageseg_mode:Tesseract.PSM.SPARSE_TEXT});status("Captura ativa. Deixe a Creator League aberta na janela compartilhada.");readFrame();timer=setInterval(readFrame,7000);stream.getVideoTracks()[0].addEventListener("ended",stopCapture);
+ }catch(e){status("Não foi possível iniciar: "+e.message);stopCapture();}
+};
+function stopCapture(){if(timer)clearInterval(timer);timer=null;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(worker){worker.terminate();worker=null;}$("video").srcObject=null;$("video").hidden=true;$("start").disabled=false;$("stop").disabled=true;status("Captura parada.");}
+$("stop").onclick=stopCapture;
+</script></body></html>
