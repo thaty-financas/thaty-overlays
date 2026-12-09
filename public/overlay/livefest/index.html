@@ -1,34 +1,20 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Live Fest Gifts | Thaty Overlay</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Live Fest Gifts | Thaty Overlay</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:transparent;color:#fff;font-family:Arial,sans-serif}
-.stage{width:330px;padding:10px 12px;display:flex;flex-direction:column;gap:9px;overflow:visible}
-.gift{position:relative;display:flex;align-items:center;gap:11px;width:244px;min-height:76px;padding:8px 12px;border:1px solid rgba(255,255,255,.2);border-radius:17px;background:linear-gradient(115deg,rgba(9,13,31,.94),rgba(32,19,54,.91) 58%,rgba(11,24,48,.94));box-shadow:0 9px 24px #0007,inset 0 1px 0 #ffffff26;backdrop-filter:blur(12px);transform:translateX(var(--step));transition:transform .6s ease,opacity .6s ease,filter .6s ease,border-color .6s ease}
-.gift:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,#ff2c7250,transparent 45%,#28d9ff38);opacity:.55;pointer-events:none}
-.gift:nth-child(2){--step:18px}.gift:nth-child(3){--step:34px}.gift:nth-child(4){--step:18px}.gift:nth-child(5){--step:0px}
-.gift.active{border-color:#ffe1a1;filter:brightness(1.24);transform:translateX(calc(var(--step) + 8px)) scale(1.035);box-shadow:0 0 0 1px #ffcf8144,0 0 26px #ff4b9c55,0 12px 28px #0009}
-.art{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border-radius:15px;background:radial-gradient(circle at 30% 20%,#ff5b9b,#672e9c 48%,#082e5a 100%);border:1px solid #ffffff65;box-shadow:inset 0 0 15px #fff3,0 0 18px #e34cba55;font-size:30px;text-shadow:0 2px 10px #0009}
-.gift:nth-child(2) .art{background:radial-gradient(circle at 30% 20%,#6bf4ff,#283c9c 60%,#171333)}
-.gift:nth-child(3) .art{background:radial-gradient(circle at 30% 20%,#ff75bc,#9a286f 58%,#311447)}
-.gift:nth-child(4) .art{background:radial-gradient(circle at 30% 20%,#b48aff,#5433b8 58%,#17133c)}
-.gift:nth-child(5) .art{background:radial-gradient(circle at 30% 20%,#ff8bc8,#a72c74 45%,#082e5a)}
-.info{min-width:0;display:flex;flex-direction:column;gap:5px}.name{font-size:10px;font-weight:800;letter-spacing:1.15px;color:#c8d9f7;white-space:nowrap}.points{font-size:19px;line-height:1;font-weight:900;letter-spacing:-.3px;text-shadow:0 0 14px #fff4}.pts{font-size:10px;color:#d4b5ff;font-weight:700;letter-spacing:.6px}
-.flag{margin-left:auto;align-self:flex-start;font-size:8px;letter-spacing:1px;color:#ffe2a6;font-weight:900;opacity:0;transition:opacity .3s}.gift.active .flag{opacity:1}
-.brand{padding-left:5px;margin-top:1px;font-size:8px;letter-spacing:3px;color:#c5b6e9;text-shadow:0 0 12px #a56cff88;font-weight:800}
-@keyframes shimmer{0%,100%{opacity:.45}50%{opacity:.95}}.gift.active:after{content:"";position:absolute;right:10px;top:9px;width:5px;height:5px;border-radius:50%;background:#fff1b8;box-shadow:0 0 12px #fff;animation:shimmer 1.5s infinite}
-body.preview .stage{transform:scale(.42);transform-origin:top left}
-</style></head>
-<body><main class="stage" aria-label="Presentes Live Fest">
-<div class="gift active"><div class="art">♪</div><div class="info"><span class="name">TIKTOK</span><strong class="points">1 <span class="pts">PONTO</span></strong></div><span class="flag">LIVE FEST</span></div>
-<div class="gift"><div class="art">🕶️</div><div class="info"><span class="name">ÓCULOS</span><strong class="points">99 <span class="pts">PTS</span></strong></div><span class="flag">LIVE FEST</span></div>
-<div class="gift"><div class="art">💝</div><div class="info"><span class="name">PRESENTE LIVE</span><strong class="points">299 <span class="pts">PTS</span></strong></div><span class="flag">LIVE FEST</span></div>
-<div class="gift"><div class="art">💎</div><div class="info"><span class="name">PRESENTE ESPECIAL</span><strong class="points">2.999 <span class="pts">PTS</span></strong></div><span class="flag">LIVE FEST</span></div>
-<div class="gift"><div class="art">🌟</div><div class="info"><span class="name">PRESENTE ESPECIAL</span><strong class="points">9.999 <span class="pts">PTS</span></strong></div><span class="flag">LIVE FEST</span></div>
-<div class="brand">LIVE FEST · THATY TOMAZ</div>
-</main><script>
-const params=new URLSearchParams(location.search);if(params.get("preview")==="1")document.body.classList.add("preview");
-const gifts=[...document.querySelectorAll(".gift")];let active=0;setInterval(()=>{gifts[active].classList.remove("active");active=(active+1)%gifts.length;gifts[active].classList.add("active")},2600);
-</script></body></html>
+.stage{width:max-content;max-width:100vw;padding:8px 10px;display:flex;align-items:flex-end;justify-content:center;gap:9px;overflow:visible}
+.gift{position:relative;width:68px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:5px 4px 7px;border:1px solid #ffffff2b;border-radius:15px;background:linear-gradient(180deg,rgba(12,16,36,.55),rgba(8,12,28,.83));box-shadow:0 7px 20px #0006,inset 0 1px 0 #ffffff2b;backdrop-filter:blur(7px);transition:transform .5s,border-color .5s,box-shadow .5s,filter .5s}
+.gift.active{transform:translateY(-7px) scale(1.07);border-color:#ffe1a1;box-shadow:0 0 0 1px #ffcf8144,0 0 23px #ff4b9c66,0 10px 24px #0008;filter:brightness(1.18)}
+.art{width:58px;height:58px;background-image:url('/assets/livefest-sprite.png');background-repeat:no-repeat;background-size:290px 58px;filter:drop-shadow(0 4px 8px #0008)}
+.gift:nth-child(1) .art{background-position:0 0}.gift:nth-child(2) .art{background-position:-58px 0}.gift:nth-child(3) .art{background-position:-116px 0}.gift:nth-child(4) .art{background-position:-174px 0}.gift:nth-child(5) .art{background-position:-232px 0}
+.points{min-width:54px;padding:5px 6px;border:1px solid #f6d28a;border-radius:999px;background:linear-gradient(180deg,#22202a,#080912);box-shadow:0 2px 8px #0008,inset 0 1px 0 #ffffff2a;text-align:center;font-size:12px;line-height:1;font-weight:900;white-space:nowrap;text-shadow:0 1px 8px #fff5}
+.gift.active .points{border-color:#fff0b8;box-shadow:0 0 13px #ffcb7c66}
+@keyframes glow{0%,100%{opacity:.45}50%{opacity:1}}.gift.active:after{content:"";position:absolute;top:3px;right:5px;width:5px;height:5px;border-radius:50%;background:#fff1b8;box-shadow:0 0 10px #fff;animation:glow 1.3s infinite}
+body.preview .stage{transform:scale(.82);transform-origin:top left}
+</style></head><body><main class="stage" aria-label="Presentes Live Fest">
+<div class="gift active"><div class="art"></div><div class="points">1 ponto</div></div>
+<div class="gift"><div class="art"></div><div class="points">99 pts</div></div>
+<div class="gift"><div class="art"></div><div class="points">299 pts</div></div>
+<div class="gift"><div class="art"></div><div class="points">2.999 pts</div></div>
+<div class="gift"><div class="art"></div><div class="points">9.999 pts</div></div>
+</main><script>const p=new URLSearchParams(location.search);if(p.get("preview")==="1")document.body.classList.add("preview");const gifts=[...document.querySelectorAll(".gift")];let active=0;setInterval(()=>{gifts[active].classList.remove("active");active=(active+1)%gifts.length;gifts[active].classList.add("active")},2300);</script></body></html>
