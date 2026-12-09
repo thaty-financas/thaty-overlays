@@ -9,7 +9,7 @@ app.use(express.json({ limit: "256kb" }));
 app.use(express.static(path.join(__dirname, "public")));
 let state = {
   league: { division: "D2", diamondsToFragment: null, fragmentsRemaining: 2, diamondsToFirstPlace: null, rankRefreshAt: null, statusLabel: "RUMO À PRÓXIMA LIGA", updatedAt: Date.now() },
-  diamonds: { total: 3700000, goal: 5000000, updatedAt: Date.now() },
+  diamonds: { total: 3700000, goal: 5000000, updatedAt: Date.now() },\n  liveDiamonds: { total: 486, baseline: 486, updatedAt: Date.now() },
   supporters: { top: [], updatedAt: Date.now() },
   likes: { top: [], updatedAt: Date.now() },
   dailyGoal: { total: 0, target: 100000, updatedAt: Date.now() },
@@ -20,7 +20,7 @@ const DATA_DIR = "/data";
 const DATA_FILE = path.join(DATA_DIR, "overlay-state.json");
 try {
   const saved = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
-  state = { ...state, ...saved, dailyGoal: { ...state.dailyGoal, ...(saved.dailyGoal || {}) }, liveStats: { ...state.liveStats, ...(saved.liveStats || {}) } };
+  state = { ...state, ...saved, liveDiamonds: { ...state.liveDiamonds, ...(saved.liveDiamonds || {}) }, dailyGoal: { ...state.dailyGoal, ...(saved.dailyGoal || {}) }, liveStats: { ...state.liveStats, ...(saved.liveStats || {}) } };
 } catch {}
 const clients = new Set();
 
@@ -116,7 +116,7 @@ app.post("/api/tiktok/ingest", (req, res) => {
     if (giftType === 1 && data.repeatEnd === false) return res.json({ ok: true, ignored: "gift streak in progress" });
     const diamonds = Math.max(0, Number(data.diamondCount) || 0) * Math.max(1, Number(data.repeatCount) || 1);
     if (diamonds) {
-      state.diamonds.total = Math.max(0, Number(state.diamonds.total) || 0) + diamonds;
+      state.diamonds.total = Math.max(0, Number(state.diamonds.total) || 0) + diamonds;\n      state.liveDiamonds.total = Math.max(0, Number(state.liveDiamonds.total) || 0) + diamonds;\n      state.liveDiamonds.updatedAt = now;
       state.dailyGoal.total = Math.max(0, Number(state.dailyGoal.total) || 0) + diamonds;
       const supporters = new Map((state.supporters.top || []).map(x => [x.name, Number(x.diamonds) || 0]));
       supporters.set(name, (supporters.get(name) || 0) + diamonds);
