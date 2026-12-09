@@ -226,4 +226,4 @@ body.preview-open{overflow:hidden}
 .daily-card .live-overlay-frame{height:210px}
 @media(max-width:700px){.live-overlay-frame,.daily-card .live-overlay-frame{height:190px}}
 
-.livefest-preview{background:transparent!important}.livefest-preview iframe{background:transparent!important;color-scheme:dark}
+.livefest-preview{background:transparent!important}.livefest-preview iframe{background:transparent!important;color-scheme:dark}.livefest-preview{height:470px!important;background:transparent!important}
