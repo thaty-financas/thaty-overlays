@@ -13,11 +13,11 @@
 const $=id=>document.getElementById(id);let stream=null,worker=null,timer=null,busy=false,last={};
 function status(s){$("status").textContent=s}
 function parseLeague(text){
- const t=text.replace(/\\s+/g," ").replace(/O(?=\\d)/g,"0");
- const div=t.match(/\\b([A-D][1-5])\\b/i);
- const frag=t.match(/(\\d+)\\s+fragmentos?\\s+para\\s+(?:chegar\\s+)?(?:a\\s+)?([A-D][1-5])/i)||t.match(/(\\d+)\\s+fragmentos?/i);
- const first=t.match(/(?:Mais|Faltam)\\s*([\\d.\\s,]+)\\s*Diamantes?\\s*para\\s*alcan[cç]ar\\s*o?\\s*1[ºo]\\s*Lugar/i);
- const clock=t.match(/(?:Atualiza|Pr[oó]xima atualiza[cç][aã]o)\\s*(?:em|:)\\s*(\\d{1,2}:\\d{2}:\\d{2})/i);
+ const t=text.replace(/\s+/g," ").replace(/O(?=\d)/g,"0");
+ const div=t.match(/\b([A-D][1-5])\b/i);
+ const frag=t.match(/(\d+)\s+fragmentos?\s+para\s+(?:chegar\s+)?(?:a\s+)?([A-D][1-5])/i)||t.match(/(\d+)\s+fragmentos?/i);
+ const first=t.match(/(?:Mais|Faltam)\s*([\d.\s,]+)\s*Diamantes?\s*para\s*alcan[cç]ar\s*o?\s*1[ºo]\s*Lugar/i);
+ const clock=t.match(/(?:Atualiza|Pr[oó]xima atualiza[cç][aã]o)\s*(?:em|:)\s*(\d{1,2}:\d{2}:\d{2})/i);
  const num=v=>v?Number(v.replace(/[^0-9]/g,"")):null;
  return {division:div?div[1].toUpperCase():null,fragmentsRemaining:frag?Number(frag[1]):null,diamondsToFirstPlace:first?num(first[1]):null,clock:clock?clock[1]:null,raw:text};
 }
